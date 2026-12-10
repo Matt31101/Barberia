@@ -153,3 +153,13 @@ Formato: `D-XX · fecha · estado`. Las decisiones aceptadas no se borran: si ca
 **Contexto:** reducir el JS inicial de la home sin complicar el enrutado.
 
 **Consecuencias:** `PagePlaceholder` se usa como fallback de Suspense. Los chunks se cachean por hash de Vite.
+
+---
+
+## D-16 · 2026-12-10 · Aceptada
+
+**Proyecto Supabase nuevo para la barbería.** Se creó `mancebo-barberia` (`cyyogzoioghhqpgsbywd`, región `sa-east-1`) en la organización existente y se aplicaron las dos migraciones y el seed. Reemplaza el aplazamiento de D-14.
+
+**Contexto:** hacía falta verificar el SQL, la RLS y el storage contra una base real sin tocar el proyecto inmobiliario. El plan gratuito permite un segundo proyecto sin costo; la confirmación de costo la resolvió el servidor de Supabase.
+
+**Consecuencias:** `.env.local` apunta al proyecto nuevo y queda fuera de Git. Existe un usuario `admin@mancebo.com` con rol `admin` en `app_metadata`; su contraseña inicial se entregó fuera del repositorio y debe cambiarse. Los scripts `check:*` corren contra ese proyecto y pasan. El proyecto inmobiliario sigue intacto.

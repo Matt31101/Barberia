@@ -2,6 +2,17 @@
 
 Guía operativa del backend. Los archivos de `supabase/migrations/` son la fuente de verdad; este documento explica el porqué y cómo verificar.
 
+## 0. Proyecto actual
+
+| Dato | Valor |
+| --- | --- |
+| Nombre | `mancebo-barberia` |
+| Ref | `cyyogzoioghhqpgsbywd` |
+| Región | `sa-east-1` (São Paulo) |
+| URL | `https://cyyogzoioghhqpgsbywd.supabase.co` |
+
+Migraciones aplicadas: `initial_schema` y `storage_bucket`, más el seed del catálogo. Las credenciales viven en `.env.local` (ignorado por Git). El proyecto inmobiliario anterior no se tocó (D-16).
+
 ## 1. Crear el proyecto
 
 1. Crear un proyecto nuevo en <https://supabase.com/dashboard> (región `sa-east-1` para Uruguay).
@@ -366,10 +377,10 @@ Rutas usadas por la app: `services/<uuid>-<slug>.<ext>` y `barbers/<uuid>-<slug>
 ```sql
 update auth.users
 set raw_app_meta_data = coalesce(raw_app_meta_data, '{}'::jsonb) || '{"role":"admin"}'::jsonb
-where email = 'admin@mancebo.uy';
+where email = 'admin@mancebo.com';
 
 insert into public.profiles (id, full_name, role)
-select id, 'Admin Mancebo', 'admin' from auth.users where email = 'admin@mancebo.uy'
+select id, 'Admin Mancebo', 'admin' from auth.users where email = 'admin@mancebo.com'
 on conflict (id) do update set role = 'admin';
 ```
 
