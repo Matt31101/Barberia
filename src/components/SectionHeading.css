@@ -1,0 +1,18 @@
+.section-head--center {
+  grid-template-columns: 1fr;
+  justify-items: center;
+  text-align: center;
+}
+
+.section-head--center .section-head__title {
+  align-items: center;
+}
+
+.section-head--center .section-head__body {
+  justify-self: center;
+  align-items: center;
+}
+
+.section-head--end {
+  align-items: end;
+}

@@ -1,0 +1,72 @@
+.wa-button {
+  position: fixed;
+  right: clamp(1rem, 3vw, 1.75rem);
+  bottom: clamp(1rem, 3vw, 1.75rem);
+  z-index: 80;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-height: 48px;
+  padding: 0.55rem 1rem 0.55rem 0.65rem;
+  border: 1px solid rgba(239, 234, 224, 0.24);
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--bone);
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 10px 30px rgba(19, 18, 17, 0.24);
+  transition:
+    transform 0.18s ease,
+    background-color 0.18s ease;
+}
+
+.wa-button:hover {
+  transform: translateY(-2px);
+  background: var(--forest);
+}
+
+.wa-button__icon {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--brick);
+  color: var(--bone-soft);
+}
+
+.wa-button__icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+@media (max-width: 640px) {
+  .wa-button {
+    width: 52px;
+    height: 52px;
+    min-height: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .wa-button__icon {
+    width: 52px;
+    height: 52px;
+  }
+
+  .wa-button__icon svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  .wa-button__text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+}

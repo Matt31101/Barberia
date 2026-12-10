@@ -1,0 +1,28 @@
+{
+  "name": "mancebo-barberia",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Web pública y panel admin de MANCEBO Barbería (Montevideo, Uruguay).",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "lint": "oxlint src tests",
+    "test": "node --test tests/",
+    "check:supabase": "node scripts/check-supabase.mjs",
+    "check:database": "node scripts/check-database.mjs",
+    "check:security": "node scripts/check-security.mjs"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.49.1",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "react-router-dom": "^7.3.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "oxlint": "^1.0.0",
+    "vite": "^6.2.0"
+  }
+}

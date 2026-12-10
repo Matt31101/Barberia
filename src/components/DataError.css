@@ -1,0 +1,32 @@
+.data-error {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 1.5rem;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--line-strong);
+  border-left: 3px solid var(--brick);
+  background: rgba(160, 58, 44, 0.05);
+}
+
+.data-error__title {
+  font-size: 0.9rem;
+  font-weight: 650;
+}
+
+.data-error__message {
+  margin-top: 0.2rem;
+  max-width: 62ch;
+  font-size: 0.82rem;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.on-dark .data-error {
+  background: rgba(239, 234, 224, 0.06);
+}
+
+.on-dark .data-error__message {
+  color: rgba(239, 234, 224, 0.68);
+}
