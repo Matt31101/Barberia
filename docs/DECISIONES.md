@@ -62,7 +62,7 @@ Formato: `D-XX · fecha · estado`. Las decisiones aceptadas no se borran: si ca
 
 **Contexto:** el proyecto debe poder evaluarse sin credenciales y la home no puede quedar vacía por un error de red.
 
-**Consecuencias:** los datos pueden diferir entre fallback y base; el seed replica el fallback. El admin exige Supabase configurado y no simula escrituras.
+**Consecuencias:** los datos pueden diferir entre fallback y base; el seed replica el fallback. El admin exige Supabase configurado y no simula escrituras. En modo demo, los formularios muestran un panel marcado como demostración con el resumen y un enlace a WhatsApp; nunca afirman que la solicitud se guardó.
 
 ---
 

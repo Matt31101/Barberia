@@ -31,7 +31,9 @@ export default function Layout() {
         </Suspense>
       </main>
       <Footer />
-      <WhatsAppButton />
+      {pathname === "/reservar" || pathname === "/contacto" ? null : (
+        <WhatsAppButton />
+      )}
     </div>
   );
 }

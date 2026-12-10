@@ -99,7 +99,7 @@
 
 .footer__word {
   padding-inline: max(calc(var(--gutter) - 0.06em), 0px);
-  font-size: clamp(3.2rem, 12.8vw, 10.5rem);
+  font-size: clamp(3rem, 13.5vw, 11.5rem);
   font-weight: 900;
   font-stretch: 125%;
   letter-spacing: -0.055em;
@@ -158,7 +158,7 @@
   }
 
   .footer__word {
-    font-size: 14vw;
+    font-size: 12vw;
   }
 
   .footer__bottom {
