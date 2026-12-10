@@ -1,0 +1,88 @@
+.service-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  min-width: 0;
+  padding: 1.35rem 1.35rem 1.25rem;
+  border: 1px solid var(--line);
+  background: var(--bone-soft);
+  transition:
+    border-color 0.2s ease,
+    transform 0.2s var(--ease),
+    box-shadow 0.2s ease;
+}
+
+.service-card:hover {
+  border-color: var(--ink);
+  transform: translateY(-3px);
+  box-shadow: 6px 6px 0 rgba(19, 18, 17, 0.08);
+}
+
+.service-card__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-bottom: 0.7rem;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+}
+
+.service-card__meta span:first-child {
+  color: var(--brick);
+}
+
+.service-card__name {
+  margin-top: 0.15rem;
+  font-size: clamp(1.25rem, 1.8vw, 1.5rem);
+  font-stretch: 110%;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.service-card__desc {
+  flex: 1;
+  font-size: 0.86rem;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.service-card__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 0.5rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--line);
+}
+
+.service-card__price {
+  font-size: 1.15rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.service-card__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 1px solid var(--line-strong);
+  padding-bottom: 2px;
+  transition: gap 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+
+.service-card__cta:hover {
+  gap: 0.55rem;
+  color: var(--brick);
+  border-color: var(--brick);
+}
