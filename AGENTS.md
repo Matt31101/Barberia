@@ -14,7 +14,7 @@ npm run dev        # http://localhost:5173
 npm run build      # dist/
 npm run preview
 npm run lint       # oxlint
-npm test           # node --test tests/
+npm test           # node --test
 npm run check:supabase
 npm run check:database
 npm run check:security
