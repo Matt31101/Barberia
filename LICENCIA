@@ -1,0 +1,34 @@
+# Licencia de contenido, marca y fotografías
+
+Este archivo complementa `LICENSE`, que cubre el código fuente. El código se distribuye con licencia MIT; el contenido de marca y las fotografías tienen las condiciones que se describen a continuación.
+
+## Marca y textos
+
+"MANCEBO Barbería", su nombre comercial, textos, precios, fotografías del local y material de comunicación son propiedad del cliente. No se concede permiso de reutilización comercial fuera de este sitio.
+
+Los nombres, direcciones, teléfonos y precios incluidos en el repositorio son **placeholders de demostración** hasta que el cliente entregue los datos definitivos (ver `docs/DECISIONES.md`, D-10).
+
+## Fotografías
+
+Las imágenes de `public/images` provienen de [Pexels](https://www.pexels.com/) y se usan bajo la [licencia Pexels](https://www.pexels.com/license/), que permite uso gratuito, incluido comercial, sin atribución obligatoria.
+
+Créditos por cortesía:
+
+| Archivo | Foto original |
+| --- | --- |
+| `hero.jpg` | <https://www.pexels.com/photo/37764947/> |
+| `barber-1.jpg` | <https://www.pexels.com/photo/20302333/> |
+| `barber-2.jpg` | <https://www.pexels.com/photo/3993455/> |
+| `corte-1.jpg` | <https://www.pexels.com/photo/14011984/> |
+| `corte-2.jpg` | <https://www.pexels.com/photo/1319459/> |
+| `local.jpg` | <https://www.pexels.com/photo/9430198/> |
+
+Las personas retratadas no representan al equipo real de la barbería. Al reemplazar las imágenes por fotografías propias, actualizar esta tabla y el texto de créditos del footer.
+
+## Tipografía
+
+Archivo, de Omnibus-Type, distribuida bajo SIL Open Font License 1.1. El archivo WOFF2 se sirve localmente desde `public/fonts`.
+
+## Dependencias
+
+React, Vite, React Router y Supabase JS conservan sus propias licencias (MIT / Apache-2.0 según el paquete). Ver `package-lock.json` para versiones exactas.

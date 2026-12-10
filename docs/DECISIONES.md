@@ -1,0 +1,155 @@
+# Registro de decisiones
+
+Formato: `D-XX · fecha · estado`. Las decisiones aceptadas no se borran: si cambian, se agrega una nueva que las reemplaza.
+
+---
+
+## D-01 · 2026-12-10 · Aceptada
+
+**Stack del MVP:** React 19 + Vite 6, JavaScript, CSS puro, React Router DOM y Supabase JS.
+
+**Contexto:** se necesita una web pública rápida y un panel admin con autenticación y persistencia, sin equipo de backend dedicado.
+
+**Alternativas descartadas:** Next.js (más superficie y despliegue distinto al solicitado), Tailwind (se pidió CSS puro), un CMS headless (más piezas móviles para un catálogo de 6 servicios), backend propio (innecesario para este alcance).
+
+**Consecuencias:** SPA con redirects en Netlify; SEO resuelto con metadata por ruta y prerender fuera de alcance. Dependencias de producción: `react`, `react-dom`, `react-router-dom`, `@supabase/supabase-js`.
+
+---
+
+## D-02 · 2026-12-10 · Aceptada
+
+**Reserva como solicitud, no agenda.** El estado inicial es `nueva` y el local confirma por WhatsApp.
+
+**Contexto:** una agenda real exige disponibilidad por barbero, duración, bloqueos, feriados y conflictos. El MVP no tiene empleados ni horarios variables.
+
+**Consecuencias:** `preferred_at` es una preferencia; no hay constraint de unicidad. La UI lo explica con texto ("coordinamos por WhatsApp"). Se puede evolucionar a agenda sin migrar los datos existentes.
+
+---
+
+## D-03 · 2026-12-10 · Aceptada
+
+**Admin autorizado por `app_metadata.role = 'admin'`.** Función SQL `public.is_admin()` usada en todas las policies de escritura.
+
+**Contexto:** `user_metadata` es editable por el usuario autenticado; `app_metadata` solo lo modifica el servidor o el dashboard. Las policies deben validar el rol sin confiar en el frontend.
+
+**Consecuencias:** crear admin requiere editar `app_metadata` (Dashboard o Admin API). `profiles.role` es informativo y no participa de RLS. `ProtectedRoute` mejora la UX, no es la frontera de seguridad.
+
+---
+
+## D-04 · 2026-12-10 · Aceptada
+
+**RLS obligatoria + grants mínimos.** `anon` solo puede leer servicios/barberos activos e insertar reservas/consultas; nunca leer reservas. `authenticated` sin rol admin no obtiene más que `anon`.
+
+**Contexto:** el cliente Supabase es público por definición.
+
+**Consecuencias:** se revocan grants por defecto y se otorgan explícitamente. `npm run check:security` verifica los casos críticos contra el proyecto real.
+
+---
+
+## D-05 · 2026-12-10 · Aceptada
+
+**Storage con bucket público de lectura y escritura admin.** Bucket `barberia-images`, límite 5 MB, MIME permitidos JPEG/PNG/WebP/AVIF.
+
+**Contexto:** las fotos se muestran en la web pública; solo el admin debe subir o borrar.
+
+**Consecuencias:** los archivos se sirven por CDN de Supabase. El nombre se normaliza con slug + UUID para evitar colisiones. Borrar un registro no borra la imagen automáticamente (evita borrados accidentales).
+
+---
+
+## D-06 · 2026-12-10 · Aceptada
+
+**Contenido de catálogo con fallback local.** Si faltan variables de entorno o Supabase falla, servicios y barberos se leen de `src/data/fallbackContent.js` y la UI informa el modo demo. Las reservas en modo demo no se envían a ningún lado.
+
+**Contexto:** el proyecto debe poder evaluarse sin credenciales y la home no puede quedar vacía por un error de red.
+
+**Consecuencias:** los datos pueden diferir entre fallback y base; el seed replica el fallback. El admin exige Supabase configurado y no simula escrituras.
+
+---
+
+## D-07 · 2026-12-10 · Aceptada
+
+**Tests con `node --test`, sin framework adicional.** Cubren formato es-UY, validación y consistencia del catálogo.
+
+**Contexto:** se pidió `npm test` y pruebas; Vitest agregaría dependencias y configuración sin aportar en módulos puros.
+
+**Consecuencias:** los tests no renderizan React; la UI se verifica con checklist manual en `barberia-testing` y QA en navegador. Componentes con lógica compleja se extraen a `lib/` para poder testearlos.
+
+---
+
+## D-08 · 2026-12-10 · Aceptada
+
+**Lint con `oxlint`.** Configuración en `.oxlintrc.json`, script `npm run lint`.
+
+**Contexto:** se pidió lint real y sin discusión de ecosistema. Oxlint es rápido y no requiere configuración de plugins.
+
+**Consecuencias:** reglas de correctitud y de React; no reemplaza una revisión humana.
+
+---
+
+## D-09 · 2026-12-10 · Aceptada
+
+**Imágenes locales servidas desde `public/images`.** Fotografías de Pexels, descargadas y verificadas; no se enlazan en caliente.
+
+**Contexto:** el rendimiento y la disponibilidad no deben depender de un CDN de terceros. La licencia Pexels permite uso comercial sin atribución.
+
+**Consecuencias:** el repo pesa ~1,1 MB en imágenes. Se documentan créditos en `LICENCIA` por cortesía. Las fotos definitivas del local deben reemplazarse manteniendo nombres y proporciones (ver README).
+
+---
+
+## D-10 · 2026-12-10 · Pendiente de negocio
+
+**Placeholders de marca y contacto.** Nombre "MANCEBO", dirección Av. Brasil 2745, teléfono +598 99 123 456, email hola@mancebo.uy, Instagram @mancebo.barberia, dominio https://mancebo.uy.
+
+**Contexto:** no se recibieron datos reales.
+
+**Consecuencias:** antes de publicar hay que reemplazarlos en `src/lib/siteConfig.js`, `index.html`, `public/robots.txt`, `public/sitemap.xml` y, si cambia el teléfono, en el seed y en la documentación. El deploy funciona igual, pero los enlaces apuntan a cuentas inexistentes.
+
+---
+
+## D-11 · 2026-12-10 · Aceptada
+
+**Tipografía Archivo variable, self-hosted.** Un solo archivo WOFF2 (subset latin) en `public/fonts`.
+
+**Contexto:** se necesita una grotesca editorial con ejes de peso y ancho; evitar requests a Google Fonts mejora privacidad y LCP.
+
+**Consecuencias:** se declara `font-weight: 100 900; font-stretch: 62% 125%`. Si se agregan alfabetos, hay que sumar subsets.
+
+---
+
+## D-12 · 2026-12-10 · Aceptada
+
+**SEO sin prerender.** `useDocumentTitle` actualiza title, description, canonical, robots y Open Graph por ruta; JSON-LD `HairSalon` en `index.html`; `robots.txt` y `sitemap.xml` estáticos.
+
+**Contexto:** Netlify sirve la SPA; el contenido crítico está en el HTML inicial solo para la home.
+
+**Consecuencias:** los crawlers modernos ejecutan JS, pero las previews sociales de rutas internas muestran la metadata base. Si el negocio lo requiere, el siguiente paso es prerender en build (fuera del MVP).
+
+---
+
+## D-13 · 2026-12-10 · Aceptada
+
+**Consultas en archivo propio `src/lib/inquiriesApi.js`.** No estaban en la lista original de `lib/`, que sí incluía `bookingsApi.js`.
+
+**Contexto:** el alcance pide formulario de contacto y gestión de consultas; mezclarlas con reservas habría creado una API con dos responsabilidades.
+
+**Consecuencias:** una pieza más en `lib/`, alineada con la separación de responsabilidades de la constitución.
+
+---
+
+## D-14 · 2026-12-10 · Aceptada
+
+**No se aplicaron migraciones al proyecto Supabase disponible.**
+
+**Contexto:** la única cuenta conectada tiene un proyecto activo con tablas de una plataforma inmobiliaria (`properties`, `inquiries`). Aplicar allí el esquema de la barbería mezclaría dominios y podría afectar datos reales.
+
+**Consecuencias:** el SQL queda versionado en `supabase/migrations` y documentado en `docs/SUPABASE.md`. Los scripts `check:*` validan el proyecto que se configure en `.env.local`. Para activar el modo Supabase hay que crear un proyecto nuevo y correr las migraciones (ver README).
+
+---
+
+## D-15 · 2026-12-10 · Aceptada
+
+**Rutas con `React.lazy` y `Suspense`, salvo inicio.** El panel admin y las páginas internas se cargan bajo demanda; el inicio entra en el bundle principal.
+
+**Contexto:** reducir el JS inicial de la home sin complicar el enrutado.
+
+**Consecuencias:** `PagePlaceholder` se usa como fallback de Suspense. Los chunks se cachean por hash de Vite.
