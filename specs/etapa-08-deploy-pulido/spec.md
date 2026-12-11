@@ -54,7 +54,7 @@ Recorrido completo en 360 / 768 / 1280: navegación, formularios, admin, 404, fo
 ## Casos límite
 
 - Deploy sin variables: la web funciona en modo demo; el admin muestra configuración faltante.
-- Dominio distinto al placeholder: actualizar `VITE_SITE_URL`, `robots.txt`, `sitemap.xml` y JSON-LD antes de publicar.
+- Dominio distinto al placeholder: actualizar `VITE_SITE_URL` y volver a desplegar; canonical, JSON-LD, `robots.txt` y `sitemap.xml` se generan de ahí.
 - Netlify Node 22 vs local 24: el build no debe depender de APIs nuevas.
 
 ## Fuera de alcance

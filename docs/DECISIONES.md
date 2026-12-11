@@ -102,7 +102,7 @@ Formato: `D-XX · fecha · estado`. Las decisiones aceptadas no se borran: si ca
 
 **Contexto:** no se recibieron datos reales.
 
-**Consecuencias:** antes de publicar hay que reemplazarlos en `src/lib/siteConfig.js`, `index.html`, `public/robots.txt`, `public/sitemap.xml` y, si cambia el teléfono, en el seed y en la documentación. El deploy funciona igual, pero los enlaces apuntan a cuentas inexistentes.
+**Consecuencias:** antes de publicar hay que reemplazarlos en `src/lib/siteConfig.js` y `VITE_SITE_URL`; el dominio de `index.html`, `robots.txt` y `sitemap.xml` sale de esa variable (D-18). Si cambia el teléfono, actualizar también el seed y la documentación. El deploy funciona igual, pero los enlaces apuntan a cuentas inexistentes.
 
 ---
 
@@ -118,7 +118,7 @@ Formato: `D-XX · fecha · estado`. Las decisiones aceptadas no se borran: si ca
 
 ## D-12 · 2026-12-10 · Aceptada
 
-**SEO sin prerender.** `useDocumentTitle` actualiza title, description, canonical, robots y Open Graph por ruta; JSON-LD `HairSalon` en `index.html`; `robots.txt` y `sitemap.xml` estáticos.
+**SEO sin prerender.** `useDocumentTitle` actualiza title, description, canonical, robots y Open Graph por ruta; JSON-LD `HairSalon` en `index.html`; `robots.txt` y `sitemap.xml` generados en build (D-18).
 
 **Contexto:** Netlify sirve la SPA; el contenido crítico está en el HTML inicial solo para la home.
 
@@ -175,3 +175,13 @@ Formato: `D-XX · fecha · estado`. Las decisiones aceptadas no se borran: si ca
 **Consecuencias:** borrar es definitivo y poco frecuente; ocultar conserva el historial y el orden. Un solo `AdminRequestsPage` parametrizado por `kind` evita duplicar la gestión de estados. La tabla deja de mostrarse como tabla antes del ancho en que las acciones se cortaban.
 
 **Nota:** el email del admin usa `admin@mancebo.com` porque Supabase Auth rechazó `@mancebo.uy` como dominio de email inválido; es solo la cuenta de acceso al panel, no una dirección pública del local.
+
+---
+
+## D-18 · 2026-12-11 · Aceptada
+
+**Dominio en un solo lugar: `VITE_SITE_URL`.** Un plugin de Vite genera `robots.txt` y `sitemap.xml` en cada build y reemplaza el token `__SITE_URL__` de `index.html` (canonical, Open Graph y JSON-LD). Ya no hay archivos estáticos con el dominio hardcodeado.
+
+**Contexto:** el dominio placeholder aparecía en `index.html`, `public/robots.txt` y `public/sitemap.xml`. Cambiarlo exigía editar tres archivos y era fácil dejar uno viejo; la spec 08 pide que se reemplace en un solo lugar documentado.
+
+**Consecuencias:** el dominio público se define solo en `VITE_SITE_URL` (con fallback `https://mancebo.uy` para el modo demo). El plugin también sirve ambos archivos en `npm run dev` y `npm run preview`, así que se verifican sin build. Si se agrega una ruta pública, actualizar `PUBLIC_PATHS` en `vite.config.js` y la tabla de metadata.

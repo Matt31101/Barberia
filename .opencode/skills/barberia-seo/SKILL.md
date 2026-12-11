@@ -41,18 +41,19 @@ En `index.html` como base y actualizado por página cuando cambie el contenido:
 
 ## Indexación
 
-`public/robots.txt`:
+`robots.txt` y `sitemap.xml` se generan en build con el plugin `mancebo-seo-files` de `vite.config.js`, a partir de `VITE_SITE_URL`; no viven en `public/`.
 
 ```
 User-agent: *
 Allow: /
 Disallow: /admin
+Disallow: /admin/
 Sitemap: https://mancebo.uy/sitemap.xml
 ```
 
-- `public/sitemap.xml` con las seis rutas públicas, `lastmod` actualizado al publicar y sin `/admin`.
+- El sitemap sale de `PUBLIC_PATHS` en `vite.config.js` con las seis rutas públicas y sin `/admin`. Al agregar una ruta, actualizar esa lista, la tabla de títulos y `useDocumentTitle`.
 - Admin con meta `noindex, nofollow` además del `Disallow`; no alcanza con una sola capa.
-- 404 real para rutas inexistentes, sin redirección silenciosa a la home. Si se agrega una ruta pública, actualizar sitemap, tabla de títulos y `robots.txt`.
+- 404 real para rutas inexistentes, sin redirección silenciosa a la home.
 
 ## Datos estructurados
 

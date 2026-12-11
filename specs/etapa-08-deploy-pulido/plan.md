@@ -3,7 +3,7 @@
 ## Archivos afectados
 
 - `netlify.toml`, `.nvmrc` (si hace falta), `README.md`, `LICENSE`, `LICENCIA`.
-- `public/robots.txt`, `public/sitemap.xml`, `index.html`.
+- `vite.config.js` (generación de `robots.txt` y `sitemap.xml`), `index.html`.
 - Ajustes menores en CSS y páginas.
 
 ## Arquitectura

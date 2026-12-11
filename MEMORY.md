@@ -4,14 +4,14 @@ Memoria de trabajo del proyecto. Se actualiza al cerrar cada etapa. No reemplaza
 
 ## Estado actual
 
-- **Etapa:** 7 de 8 completada (SEO, headers, pruebas y RLS verificados). Falta deploy/pulido (08).
+- **Etapa:** 8 de 8 cerrada técnicamente (deploy configurado y QA final). El deploy real y el cambio de contraseña quedan a cargo del cliente.
 - **Build:** `npm run build` OK.
 - **Tests:** `npm test` OK (26 pruebas: formato, validación y catálogo).
 - **Lint:** `npm run lint` OK.
 - **SEO:** metadata por ruta, JSON-LD `HairSalon`, `robots.txt`, `sitemap.xml` y `netlify.toml` con CSP y headers. Lighthouse: accesibilidad 100 y SEO 100 en las seis páginas públicas.
 - **Supabase remoto:** proyecto `mancebo-barberia` (`cyyogzoioghhqpgsbywd`, `sa-east-1`). Migraciones y seed aplicados; `check:supabase`, `check:database` y `check:security` pasan.
 - **Panel admin:** login con `admin@mancebo.com`, CRUD de servicios y barberos, subida de imágenes y gestión de reservas/consultas verificados contra la base real.
-- **Deploy:** configuración de Netlify lista; sin deploy real por falta de credenciales y dominio.
+- **Deploy:** `netlify.toml` listo (build, Node 22, redirect SPA, CSP y headers) y preview de producción verificado. Sin deploy real por falta de credenciales y dominio.
 
 ## Hechos estables
 
@@ -38,11 +38,11 @@ Memoria de trabajo del proyecto. Se actualiza al cerrar cada etapa. No reemplaza
 - El cambio de rol admin exige volver a iniciar sesión para refrescar el JWT.
 - `Intl.NumberFormat("es-UY", { currency: "UYU" })` puede devolver espacio duro; los tests normalizan.
 - El formulario de reserva usa `datetime-local` y convierte a ISO; no comparar strings de fecha local.
-- `public/sitemap.xml` y `public/robots.txt` tienen el dominio placeholder hardcodeado a propósito.
+- El dominio vive en `VITE_SITE_URL`: Vite genera `robots.txt` y `sitemap.xml` y reemplaza `__SITE_URL__` en `index.html`. No editar archivos de `dist/`.
 - Las rutas con lazy loading requieren el redirect SPA de Netlify para recargas directas.
 - `npm run check:*` sin `.env.local` es SKIP, no PASS: no confundir.
 - Los archivos de texto deben guardarse en UTF-8 sin BOM; PowerShell 5 agrega BOM con `Set-Content -Encoding utf8`.
 
 ## Próximo paso sugerido
 
-Cerrar la etapa 08 (Netlify, README y QA final), cambiando la contraseña del admin antes de publicar.
+Conectar Netlify, cargar `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` y `VITE_SITE_URL`, desplegar y probar recargas en `/servicios` y `/admin/login`. Antes de publicar, cambiar la contraseña del admin y reemplazar los placeholders de marca y fotos.

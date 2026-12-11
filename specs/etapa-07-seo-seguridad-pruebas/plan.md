@@ -5,7 +5,7 @@
 - `src/lib/useDocumentTitle.js` — title, description, canonical, robots, OG.
 - `src/pages/*.jsx` — llamada al hook con datos por ruta.
 - `index.html` — JSON-LD, OG base, theme-color.
-- `public/robots.txt`, `public/sitemap.xml`.
+- `vite.config.js` (plugin SEO que genera `robots.txt` y `sitemap.xml`), `index.html`.
 - `netlify.toml` — redirects y headers.
 - `tests/format.test.js`, `validation.test.js`, `catalog.test.js`.
 - `.oxlintrc.json`, `package.json` — scripts.
