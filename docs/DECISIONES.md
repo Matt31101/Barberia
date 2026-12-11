@@ -218,10 +218,8 @@ Formato: `D-XX · fecha · estado`. Las decisiones aceptadas no se borran: si ca
 
 ---
 
-## D-22 · 2026-12-11 · Aceptada
+## D-22 · 2026-12-11 · Descartada
 
-**Loader propio de tijeras.** `ScissorsLoader` (componente y CSS propios, sin dependencias): tijerita dorada que abre y cierra cortando un mechón crema, integrado al `PagePlaceholder` de todas las rutas lazy y del panel. No existe un equivalente en el catálogo React Bits, así que se escribió a mano siguiendo la paleta.
+**Loader propio de tijeras.** Se implementó `ScissorsLoader` (tijerita dorada que cortaba un mechón) en el `PagePlaceholder`, primero sobre el esqueleto y luego como pantalla centrada con disco negro. El cliente lo probó y pidió volver al esqueleto original, así que los archivos se eliminaron y el `PagePlaceholder` quedó como en etapa 08.
 
-**Contexto:** el cliente pidió una animación de carga con una tijera que corte, en los colores del tema. El catálogo no ofrece ese efecto específico; el archivo queda como fuente propia editable.
-
-**Consecuencias:** animación por CSS (sin JS), 1.7 s por ciclo, `transform-origin` en el pivote; con `prefers-reduced-motion` la regla global la congela en el cuadro de reposo (tijera abierta, mechón entero). Si se cambia la paleta, el loader sigue los tokens (`--brick`, `--ink`, `--bone-soft`) automáticamente.
+**Estado:** la animación no existe en el código; esta entrada queda como registro de la prueba. Si se reintenta, el historial de este documento tiene el enfoque (CSS puro, tokens del tema, `prefers-reduced-motion`).
