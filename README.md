@@ -87,7 +87,7 @@ Rutas: `/admin/login`, `/admin/reservas`, `/admin/consultas`, `/admin/servicios`
 - **Reservas y consultas:** listado con detalle, filtros por estado y cambio `nueva → contactada → cerrada`. Nunca se leen desde el cliente público.
 - **Modo demo:** el panel no simula datos; indica qué variables faltan.
 
-Antes de publicar, cambiar la contraseña inicial del admin y guardarla en el gestor de claves del local. La contraseña no está en el repositorio.
+Antes de publicar, la contraseña inicial del admin se reemplazó por una definida por el cliente (no está en el repositorio); guárdala en el gestor de claves del local y cámbiala periódicamente.
 
 ## Scripts
 

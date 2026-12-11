@@ -30,11 +30,11 @@ Memoria de trabajo del proyecto. Se actualiza al cerrar cada etapa. No reemplaza
 
 ## Pendientes de negocio
 
-1. Cambiar la contraseña inicial del usuario admin (no está en el repositorio) y guardarla en el gestor de claves del local.
-2. Reemplazar nombre, dirección, teléfono, email, Instagram y dominio (D-10).
-3. Reemplazar fotos de Pexels por fotos reales del local y del equipo (D-09).
-4. Confirmar precios y duraciones reales; ajustar seed y fallback.
-5. Configurar Netlify, variables de entorno y dominio.
+1. Reemplazar nombre, dirección, teléfono, email, Instagram y dominio (D-10).
+2. Reemplazar fotos de Pexels por fotos reales del local y del equipo (D-09).
+3. Confirmar precios y duraciones reales; ajustar seed y fallback.
+4. Configurar Netlify, variables de entorno y dominio.
+5. Guardar la contraseña del admin en el gestor de claves del local (la inicial fue reemplazada por el cliente el 2026-12-11; nunca se commitea).
 
 ## Trampas conocidas
 
