@@ -31,9 +31,21 @@ También se pueden pegar los archivos completos en el SQL Editor:
 
 1. `supabase/migrations/20261210000000_initial_schema.sql`
 2. `supabase/migrations/20261210010000_storage.sql`
-3. `supabase/seed.sql` (catálogo inicial, idempotente)
+3. `supabase/migrations/20261211000000_security_hardening.sql` (revoca el RPC del trigger, índices de FK en `bookings`, lectura del catálogo solo para `anon`)
+4. `supabase/migrations/20261211000001_security_hardening_2.sql` (revoca `EXECUTE` a `PUBLIC` en `handle_new_user`, consolidación de policies de `profiles`)
+5. `supabase/seed.sql` (catálogo inicial, idempotente)
 
 > La `service_role` no se usa en el frontend ni en scripts del repo. Solo existe en el dashboard.
+
+### Endurecimiento y linter (2026-12-11)
+
+Después de las migraciones iniciales, el linter de Supabase marcó tres avisos y se corrigieron en `security_hardening` y `security_hardening_2`:
+
+- `handle_new_user()` (trigger de `on_auth_user_created`) necesita `SECURITY DEFINER` para crear el perfil, pero no debía poder llamarse por RPC: se revocó `EXECUTE` a `anon`, `authenticated` **y `public`** (Postgres lo concede a `PUBLIC` por defecto).
+- Índices para las FK `bookings.service_id` y `bookings.barber_id`.
+- Lectura pública de `services` y `barbers` solo para `anon` (los autenticados la leen por la policy de admin); policies de `profiles` consolidadas en una de lectura y tres de escritura admin.
+
+Estado del linter tras el endurecimiento: el único aviso de seguridad restante es **Leaked Password Protection** (desactivada). Se activa en *Authentication → Settings → Leaked password protection* desde el dashboard; no se puede cambiar por SQL. Los avisos de índices "sin uso" son normales con las tablas de solicitudes vacías.
 
 ## 2. Esquema inicial
 

@@ -9,7 +9,7 @@ Memoria de trabajo del proyecto. Se actualiza al cerrar cada etapa. No reemplaza
 - **Tests:** `npm test` OK (26 pruebas: formato, validación y catálogo).
 - **Lint:** `npm run lint` OK.
 - **SEO:** metadata por ruta, JSON-LD `HairSalon`, `robots.txt`, `sitemap.xml` y `netlify.toml` con CSP y headers. Lighthouse: accesibilidad 100 y SEO 100 en las seis páginas públicas.
-- **Supabase remoto:** proyecto `mancebo-barberia` (`cyyogzoioghhqpgsbywd`, `sa-east-1`). Migraciones y seed aplicados; `check:supabase`, `check:database` y `check:security` pasan.
+- **Supabase remoto:** proyecto `mancebo-barberia` (`cyyogzoioghhqpgsbywd`, `sa-east-1`). Migraciones (incluido `security_hardening` 1 y 2), seed y linter limpio; `check:supabase`, `check:database` y `check:security` pasan. Único aviso restante: Leaked Password Protection (dashboard).
 - **Panel admin:** login con `admin@mancebo.com`, CRUD de servicios y barberos, subida de imágenes y gestión de reservas/consultas verificados contra la base real.
 - **Deploy:** GitHub Pages en <https://matt31101.github.io/Barberia/> desde la rama `gh-pages` con `npm run deploy:pages`, base `/Barberia/` y `404.html` para rutas profundas. `netlify.toml` queda como alternativa para dominio propio, CSP y headers.
 - **Tema:** paleta oscura con acento latón, display en mayúsculas y botones pill (D-20), inspirada en barberiamontevideo.uy y calefonesyhornos.vercel.app.
