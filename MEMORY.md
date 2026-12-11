@@ -13,6 +13,7 @@ Memoria de trabajo del proyecto. Se actualiza al cerrar cada etapa. No reemplaza
 - **Panel admin:** login con `admin@mancebo.com`, CRUD de servicios y barberos, subida de imágenes y gestión de reservas/consultas verificados contra la base real.
 - **Deploy:** GitHub Pages en <https://matt31101.github.io/Barberia/> desde la rama `gh-pages` con `npm run deploy:pages`, base `/Barberia/` y `404.html` para rutas profundas. `netlify.toml` queda como alternativa para dominio propio, CSP y headers.
 - **Tema:** paleta oscura con acento latón, display en mayúsculas y botones pill (D-20), inspirada en barberiamontevideo.uy y calefonesyhornos.vercel.app.
+- **React Bits:** `ShinyText`, `GradientText`, `SpotlightCard` y `DotGrid` en `src/components/reactbits/`, sin dependencias nuevas (D-21).
 
 ## Hechos estables
 

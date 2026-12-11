@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import BarberCard from "../components/BarberCard";
+import ShinyText from "../components/reactbits/ShinyText";
 import DataError from "../components/DataError";
 import PagePlaceholder from "../components/PagePlaceholder";
 import { useCatalog } from "../lib/useCatalog";
@@ -23,7 +24,17 @@ export default function TeamPage() {
         <div className="container page-hero__grid">
           <div>
             <p className="kicker">Equipo</p>
-            <h1 className="display">Tres sillas, <span className="accent">tres formas de cortar.</span></h1>
+            <h1 className="display">
+            Tres sillas,{" "}
+            <ShinyText
+              text="tres formas de cortar."
+              color="#c9a26a"
+              shineColor="#f6e8c8"
+              speed={3.2}
+              delay={1.5}
+              className="page-hero__accent"
+            />
+          </h1>
           </div>
           <div className="page-hero__aside">
             <p>

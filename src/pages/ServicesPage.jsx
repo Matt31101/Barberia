@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import DataError from "../components/DataError";
+import GradientText from "../components/reactbits/GradientText";
 import PagePlaceholder from "../components/PagePlaceholder";
 import { CATEGORY_LABELS } from "../data/fallbackContent";
 import { formatDuration, formatPrice } from "../lib/format";
@@ -42,7 +43,16 @@ export default function ServicesPage() {
         <div className="container page-hero__grid">
           <div>
             <p className="kicker">Servicios</p>
-            <h1 className="display">Precios claros, <span className="accent">sin sorpresas.</span></h1>
+            <h1 className="display">
+            Precios claros,{" "}
+            <GradientText
+              colors={["#c9a26a", "#f2ede2", "#b08a52", "#c9a26a"]}
+              animationSpeed={6}
+              className="page-hero__accent"
+            >
+              sin sorpresas.
+            </GradientText>
+          </h1>
           </div>
           <div className="page-hero__aside">
             <p>

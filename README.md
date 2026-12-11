@@ -8,7 +8,7 @@ Proyecto React + Vite con Supabase como backend. Los datos de marca, dirección,
 
 - React 19 + Vite 6, JavaScript (sin TypeScript).
 - React Router DOM 7 con rutas en español y lazy loading.
-- CSS propio con tokens en `src/styles/global.css`; fuente Archivo local. Tema oscuro con acento latón (D-20).
+- CSS propio con tokens en `src/styles/global.css`; fuente Archivo local. Tema oscuro con acento latón (D-20) y componentes de React Bits como fuente propia (D-21).
 - Supabase: Postgres + RLS, Auth y Storage.
 - Deploy actual en GitHub Pages desde la rama `gh-pages`; `netlify.toml` queda listo como alternativa para dominio propio y headers.
 - Tests con `node --test`; lint con oxlint.

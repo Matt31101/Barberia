@@ -1,5 +1,8 @@
 import { Link } from "react-router-dom";
 import BarberCard from "../components/BarberCard";
+import DotGrid from "../components/reactbits/DotGrid";
+import ShinyText from "../components/reactbits/ShinyText";
+import SpotlightCard from "../components/reactbits/SpotlightCard";
 import DataError from "../components/DataError";
 import GalleryGrid from "../components/GalleryGrid";
 import SectionHeading from "../components/SectionHeading";
@@ -37,6 +40,19 @@ export default function HomePage() {
   return (
     <>
       <section className="home-hero">
+        <div className="home-hero__backdrop" aria-hidden="true">
+          <DotGrid
+            dotSize={2.6}
+            gap={26}
+            baseColor="#26211c"
+            activeColor="#c9a26a"
+            proximity={150}
+            strength={0.8}
+            glow={0.35}
+            opacity={0.55}
+            clickShock={false}
+          />
+        </div>
         <div className="container home-hero__grid">
           <div className="home-hero__copy">
             <p className="kicker">
@@ -45,7 +61,14 @@ export default function HomePage() {
             <h1 className="display home-hero__title">
               Buen corte,
               <br />
-              <span className="accent">buena charla.</span>
+              <ShinyText
+                text="buena charla."
+                color="#c9a26a"
+                shineColor="#f6e8c8"
+                speed={3.2}
+                delay={1.2}
+                className="home-hero__accent"
+              />
             </h1>
             <p className="lead home-hero__lede">
               Tres barberos, tres sillas y el tiempo justo para hacer las cosas
@@ -117,7 +140,20 @@ export default function HomePage() {
           ) : (
             <div className="home-services__grid">
               {highlighted.map((service) => (
-                <ServiceCard key={service.id} service={service} />
+                <SpotlightCard
+                  key={service.id}
+                  className="home-services__spot"
+                  spotlightColor="#c9a26a"
+                  intensity={0.35}
+                  style={{
+                    "--spotlight-card-surface": "var(--bone-soft)",
+                    "--spotlight-card-border": "var(--line)",
+                    "--spotlight-card-shadow": "none",
+                    borderRadius: "var(--radius)",
+                  }}
+                >
+                  <ServiceCard service={service} />
+                </SpotlightCard>
               ))}
             </div>
           )}

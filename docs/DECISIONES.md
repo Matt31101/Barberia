@@ -205,3 +205,13 @@ Formato: `D-XX · fecha · estado`. Las decisiones aceptadas no se borran: si ca
 **Contexto:** el cliente pidió usar como modelos `barberiamontevideo.uy` (negro total, acento dorado, display en mayúsculas) y `calefonesyhornos.vercel.app` (negro cálido, pills, bandas) con una "paleta de oscuros". El tema anterior claro/oscuro se resolvía con modificadores `on-*`; se invirtió el `:root` y se reasignaron los tokens para no tocar el layout.
 
 **Consecuencias:** `--bone/--bone-soft/--sand` son ahora fondos oscuros, `--ink` es texto crema, `--brick` y `--brass` son el mismo dorado, y `--forest` es una banda cálida alternativa. Los botones de la banda dorada invierten su esquema (panel oscuro con texto latón). Lighthouse de accesibilidad queda en 100 en las rutas públicas y en `/admin`. Si se vuelve a un tema claro hay que rehacer el mapa de tokens (D-20).
+
+---
+
+## D-21 · 2026-12-11 · Aceptada
+
+**Componentes de React Bits copiados como fuente propia, sin dependencias nuevas.** Se agregaron `ShinyText` (brillo metálico en los acentos de los h1 de inicio y equipo), `GradientText` (degradado dorado en el h1 de servicios), `SpotlightCard` (resplandor que sigue el mouse en las tres tarjetas destacadas del inicio) y `DotGrid` (fondo de puntos interactivos detrás del hero). Todos viven en `src/components/reactbits/` copiados desde `https://reactbits.dev/r/<Componente>-JS-CSS` (variante JavaScript + CSS) y usan WebGL2/Canvas/rAF propio: **no suman npm**.
+
+**Contexto:** el cliente pidió usar componentes estéticos de `reactbits.dev`. La regla del repo exige no inventar código de React Bits; se usó el registry oficial y se verificó que los cuatro componentes no importen librerías externas.
+
+**Consecuencias:** el código es editable como propio; actualizarlo exige re-copiarlo del registry. `DotGrid` es un canvas WebGL: se usa una vez por página, con `opacity` reducida y colores del tema; respeta `prefers-reduced-motion` internamente (queda estático). Si algún componente futuro del catalogo pide `gsap`, `motion`, `three` u `ogl`, registrar la dependencia antes de instalarla.

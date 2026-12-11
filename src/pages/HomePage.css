@@ -1,5 +1,23 @@
 .home-hero {
+  position: relative;
   padding-block: clamp(2.25rem, 5vw, 4.25rem) clamp(2.75rem, 6vw, 5rem);
+}
+
+.home-hero__backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.home-hero > .container {
+  position: relative;
+  z-index: 1;
+}
+
+.home-hero__accent {
+  font-stretch: inherit;
+  letter-spacing: inherit;
+  line-height: inherit;
 }
 
 .home-hero__grid {
@@ -151,6 +169,18 @@
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(0.8rem, 1.8vw, 1.3rem);
+}
+
+.home-services__spot {
+  display: flex;
+  min-width: 0;
+}
+
+.home-services__spot .service-card {
+  flex: 1;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
 }
 
 .service-skeleton {
