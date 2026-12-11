@@ -4,11 +4,12 @@
 
 - `netlify.toml`, `.nvmrc` (si hace falta), `README.md`, `LICENSE`, `LICENCIA`.
 - `vite.config.js` (generación de `robots.txt` y `sitemap.xml`), `index.html`.
+- `.github/workflows/deploy.yml` (GitHub Pages), `scripts/deploy-pages.mjs`.
 - Ajustes menores en CSS y páginas.
 
 ## Arquitectura
 
-Build estático en Netlify. Redirect SPA para que React Router resuelva las rutas. Headers declarativos. Variables de entorno en el panel de Netlify, nunca en el repo.
+Build estático. Redirect SPA para que React Router resuelva las rutas. Headers declarativos. Variables de entorno en el panel del hosting, nunca en el repo. Deploy final en GitHub Pages (D-19) con `VITE_BASE_PATH` y `404.html`; Netlify queda configurado como alternativa.
 
 ## Decisiones
 

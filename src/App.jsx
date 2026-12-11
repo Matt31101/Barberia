@@ -20,9 +20,11 @@ const AdminServicesPage = lazy(() => import("./pages/admin/AdminServicesPage"));
 const AdminBarbersPage = lazy(() => import("./pages/admin/AdminBarbersPage"));
 
 export default function App() {
+  const routerBasename = import.meta.env.BASE_URL.replace(/\/$/, "") || "/";
+
   return (
     <AuthProvider>
-      <BrowserRouter>
+      <BrowserRouter basename={routerBasename}>
         <Routes>
           <Route element={<Layout />}>
             <Route index element={<HomePage />} />

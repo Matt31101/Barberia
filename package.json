@@ -12,7 +12,8 @@
     "test": "node --test",
     "check:supabase": "node scripts/check-supabase.mjs",
     "check:database": "node scripts/check-database.mjs",
-    "check:security": "node scripts/check-security.mjs"
+    "check:security": "node scripts/check-security.mjs",
+    "deploy:pages": "node scripts/deploy-pages.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.49.1",

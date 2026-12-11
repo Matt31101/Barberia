@@ -1,3 +1,5 @@
+import { assetUrl } from "../lib/assets.js";
+
 export const CATEGORY_LABELS = {
   corte: "Corte",
   barba: "Barba",
@@ -99,7 +101,7 @@ export const fallbackBarbers = [
     slug: "rodrigo-silva",
     specialty: "Clásicos y tijera",
     bio: "Abrió MANCEBO en 2014. Veinte años de oficio, pulso firme y ninguna prisa por terminar.",
-    photo_url: "/images/barber-1.jpg",
+    photo_url: assetUrl("/images/barber-1.jpg"),
     active: true,
     sort_order: 10,
   },
@@ -109,7 +111,7 @@ export const fallbackBarbers = [
     slug: "camila-ferrari",
     specialty: "Fades, texturas y color",
     bio: "Precisión milimétrica. Si el degradado tiene que repetirse, se repite hasta que quede.",
-    photo_url: "/images/barber-2.jpg",
+    photo_url: assetUrl("/images/barber-2.jpg"),
     active: true,
     sort_order: 20,
   },
@@ -128,7 +130,7 @@ export const fallbackBarbers = [
 export const fallbackGallery = [
   {
     id: "gal-corte-ventana",
-    src: "/images/corte-1.jpg",
+    src: assetUrl("/images/corte-1.jpg"),
     alt: "Barbero cortando el pelo de un cliente junto a la ventana del local.",
     caption: "Corte a tijera, luz de tarde.",
     width: 1100,
@@ -136,7 +138,7 @@ export const fallbackGallery = [
   },
   {
     id: "gal-herramientas",
-    src: "/images/corte-2.jpg",
+    src: assetUrl("/images/corte-2.jpg"),
     alt: "Tijeras, navajas y peines ordenados sobre una mesa de madera.",
     caption: "Las herramientas, afiladas los lunes.",
     width: 900,
@@ -144,7 +146,7 @@ export const fallbackGallery = [
   },
   {
     id: "gal-local",
-    src: "/images/local.jpg",
+    src: assetUrl("/images/local.jpg"),
     alt: "Un cliente espera en un sillón de barbero mientras lee el diario.",
     caption: "La espera, con diario y café.",
     width: 900,
@@ -152,7 +154,7 @@ export const fallbackGallery = [
   },
   {
     id: "gal-interior",
-    src: "/images/hero.jpg",
+    src: assetUrl("/images/hero.jpg"),
     alt: "Interior de la barbería con sillas antiguas, espejos y piso de damero.",
     caption: "El local antes de abrir.",
     width: 1600,
@@ -160,7 +162,7 @@ export const fallbackGallery = [
   },
   {
     id: "gal-barbero",
-    src: "/images/barber-1.jpg",
+    src: assetUrl("/images/barber-1.jpg"),
     alt: "Retrato de un barbero sonriendo con delantal de trabajo.",
     caption: "Rodrigo, entre turno y turno.",
     width: 900,
@@ -168,7 +170,7 @@ export const fallbackGallery = [
   },
   {
     id: "gal-barbera",
-    src: "/images/barber-2.jpg",
+    src: assetUrl("/images/barber-2.jpg"),
     alt: "Retrato de una barbera con tijeras en la mano.",
     caption: "Camila, tijera en mano.",
     width: 900,

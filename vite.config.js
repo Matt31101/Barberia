@@ -1,3 +1,5 @@
+import { copyFileSync, existsSync } from "node:fs";
+import { resolve } from "node:path";
 import { defineConfig, loadEnv } from "vite";
 import react from "@vitejs/plugin-react";
 
@@ -77,12 +79,31 @@ function seoFiles(siteUrl) {
   };
 }
 
+/**
+ * GitHub Pages no reescribe rutas profundas a index.html. Copiar el index
+ * a 404.html hace que la SPA resuelva /servicios, /reservar, etc.
+ */
+function githubPages404() {
+  return {
+    name: "mancebo-github-pages-404",
+    apply: "build",
+    closeBundle() {
+      const index = resolve("dist/index.html");
+      if (existsSync(index)) {
+        copyFileSync(index, resolve("dist/404.html"));
+      }
+    },
+  };
+}
+
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), "");
-  const siteUrl = (env.VITE_SITE_URL || "https://mancebo.uy").replace(/\/+$/, "");
+  const siteUrl = (process.env.VITE_SITE_URL || env.VITE_SITE_URL || "https://mancebo.uy").replace(/\/+$/, "");
+  const base = (process.env.VITE_BASE_PATH || env.VITE_BASE_PATH || "/").replace(/\/?$/, "/");
 
   return {
-    plugins: [react(), seoFiles(siteUrl)],
+    base,
+    plugins: [react(), seoFiles(siteUrl), githubPages404()],
     server: {
       port: 5173,
     },

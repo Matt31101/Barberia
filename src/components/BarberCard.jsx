@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { assetUrl } from "../lib/assets.js";
 import { firstName, initials } from "../lib/text";
 import "./BarberCard.css";
 
@@ -12,7 +13,7 @@ export default function BarberCard({ barber, showBio = true }) {
       >
         {barber.photo_url ? (
           <img
-            src={barber.photo_url}
+            src={assetUrl(barber.photo_url)}
             alt={`Retrato de ${barber.name} en la barbería.`}
             width="900"
             height="1350"

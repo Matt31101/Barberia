@@ -9,6 +9,7 @@ import {
   fallbackTestimonials,
 } from "../data/fallbackContent";
 import { siteConfig, whatsappLink } from "../lib/siteConfig";
+import { assetUrl } from "../lib/assets.js";
 import { useCatalog } from "../lib/useCatalog";
 import { useDocumentTitle } from "../lib/useDocumentTitle";
 import "./HomePage.css";
@@ -74,7 +75,7 @@ export default function HomePage() {
             <figure className="home-hero__figure">
               <div className="home-hero__image">
                 <img
-                  src="/images/hero.jpg"
+                  src={assetUrl("/images/hero.jpg")}
                   alt="Interior de MANCEBO: sillas de barbero antiguas, espejos y piso de damero bajo luz cálida."
                   width="1600"
                   height="1067"
@@ -143,7 +144,7 @@ export default function HomePage() {
         <div className="container home-house__grid">
           <figure className="home-house__media">
             <img
-              src="/images/corte-1.jpg"
+              src={assetUrl("/images/corte-1.jpg")}
               alt="Un barbero corta el pelo de un cliente junto a la ventana del local."
               width="1100"
               height="1650"

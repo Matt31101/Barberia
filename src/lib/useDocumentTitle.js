@@ -22,6 +22,20 @@ function setCanonical(href) {
   node.setAttribute("href", href);
 }
 
+const basePath = (import.meta.env.BASE_URL || "/").replace(/\/$/, "");
+
+function withBase(pathname) {
+  if (!pathname) return window.location.pathname;
+  if (basePath && pathname.startsWith(`${basePath}/`)) return pathname;
+  return `${basePath}${pathname}`;
+}
+
+function assetPath(value) {
+  if (!value) return `${basePath}/images/hero.jpg`;
+  if (/^https?:\/\//.test(value)) return value;
+  return `${basePath}/${value.replace(/^\/+/, "")}`;
+}
+
 /**
  * Actualiza title, description, canonical, robots y Open Graph por ruta.
  */
@@ -42,7 +56,7 @@ export function useDocumentTitle({
     setMeta("name", "description", description);
     setMeta("name", "robots", noindex ? "noindex, nofollow" : "index, follow");
 
-    const route = path ?? window.location.pathname;
+    const route = withBase(path);
     const canonical = new URL(route, siteConfig.url).toString();
     setCanonical(canonical);
 
@@ -50,8 +64,6 @@ export function useDocumentTitle({
     setMeta("property", "og:description", description);
     setMeta("property", "og:url", canonical);
     setMeta("property", "og:type", type);
-    setMeta("property", "og:image", image
-      ? new URL(image, siteConfig.url).toString()
-      : new URL("/images/hero.jpg", siteConfig.url).toString());
+    setMeta("property", "og:image", new URL(assetPath(image), siteConfig.url).toString());
   }, [title, description, path, noindex, image, type]);
 }

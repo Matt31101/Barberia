@@ -185,3 +185,13 @@ Formato: `D-XX · fecha · estado`. Las decisiones aceptadas no se borran: si ca
 **Contexto:** el dominio placeholder aparecía en `index.html`, `public/robots.txt` y `public/sitemap.xml`. Cambiarlo exigía editar tres archivos y era fácil dejar uno viejo; la spec 08 pide que se reemplace en un solo lugar documentado.
 
 **Consecuencias:** el dominio público se define solo en `VITE_SITE_URL` (con fallback `https://mancebo.uy` para el modo demo). El plugin también sirve ambos archivos en `npm run dev` y `npm run preview`, así que se verifican sin build. Si se agrega una ruta pública, actualizar `PUBLIC_PATHS` en `vite.config.js` y la tabla de metadata.
+
+---
+
+## D-19 · 2026-12-11 · Aceptada
+
+**GitHub Pages como hosting de prueba, con Netlify como alternativa de producción.** El sitio se publica desde la rama `gh-pages` en <https://matt31101.github.io/Barberia/> con `npm run deploy:pages`. Se agregó `VITE_BASE_PATH` para servir el proyecto bajo `/Barberia/`, un `basename` en React Router, un plugin que copia `dist/index.html` a `dist/404.html` y un script que compila y empuja `dist` a `gh-pages`.
+
+**Contexto:** el login de Netlify requería un navegador que no estaba disponible en la máquina y el CLI agotaba el tiempo de autorización. El repositorio ya estaba en GitHub y es público, así que Pages permitía publicar sin otra cuenta. Se intentó un workflow de GitHub Actions, pero el push fue rechazado porque el token OAuth almacenado no tiene el scope `workflow`; en vez de pedir otra credencial se optó por la rama `gh-pages`.
+
+**Consecuencias:** la URL pública actual es `https://matt31101.github.io/Barberia/`. El deploy es manual (`npm run deploy:pages`), no automático en cada push. GitHub Pages no permite headers HTTP personalizados y devuelve `404.html` con estado 404 en rutas profundas; para el dominio definitivo conviene Netlify, que ya tiene CSP, headers y redirect 200 en `netlify.toml`. Al pasar a Netlify o a un dominio propio hay que vaciar `VITE_BASE_PATH` y actualizar `VITE_SITE_URL`.

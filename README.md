@@ -10,7 +10,7 @@ Proyecto React + Vite con Supabase como backend. Los datos de marca, dirección,
 - React Router DOM 7 con rutas en español y lazy loading.
 - CSS propio con tokens en `src/styles/global.css`; fuente Archivo local.
 - Supabase: Postgres + RLS, Auth y Storage.
-- Deploy previsto en Netlify (SPA con redirect y headers).
+- Deploy actual en GitHub Pages desde la rama `gh-pages`; `netlify.toml` queda listo como alternativa para dominio propio y headers.
 - Tests con `node --test`; lint con oxlint.
 
 ## Puesta en marcha
@@ -34,19 +34,20 @@ npm run preview
 
 ## Variables de entorno
 
-Se cargan desde `.env.local` (ignorado por Git). En Netlify se configuran en **Site settings → Environment variables**. Nunca se usa `service_role` en el cliente ni en scripts.
+Se cargan desde `.env.local` (ignorado por Git). En Netlify se configuran en **Site settings → Environment variables**. Para GitHub Pages, `npm run deploy:pages` fija `VITE_SITE_URL` y `VITE_BASE_PATH` y usa las variables de Supabase de `.env.local`. Nunca se usa `service_role` en el cliente ni en scripts.
 
 | Variable | Obligatoria | Uso |
 | --- | --- | --- |
 | `VITE_SUPABASE_URL` | No* | URL del proyecto Supabase. |
 | `VITE_SUPABASE_ANON_KEY` | No* | Anon key pública; sujeta a RLS. |
-| `VITE_SITE_URL` | Recomendada | Dominio público sin barra final. Alimenta canonical, Open Graph, JSON-LD, `robots.txt` y `sitemap.xml`. |
+| `VITE_SITE_URL` | Recomendada | URL pública sin barra final. Alimenta canonical, Open Graph, JSON-LD, `robots.txt` y `sitemap.xml`. |
+| `VITE_BASE_PATH` | Solo GitHub Pages | Subdirectorio del sitio (`/Barberia/`). Vacío en Netlify o dominio propio. |
 | `SUPABASE_ADMIN_EMAIL` | Solo scripts | Email admin para que `check:security` pruebe el insert público y lo borre. |
 | `SUPABASE_ADMIN_PASSWORD` | Solo scripts | Contraseña de ese admin. Nunca se commitea con valor real. |
 
 \* Sin las dos primeras la app corre en modo demo. `VITE_SITE_URL` cae a `https://mancebo.uy` si falta.
 
-El dominio se define en **un solo lugar**: `VITE_SITE_URL`. Vite genera `robots.txt`, `sitemap.xml` y reemplaza el token `__SITE_URL__` de `index.html` (JSON-LD, canonical y Open Graph). No hay que editar archivos públicos a mano.
+El dominio se define en **`VITE_SITE_URL`** y, en GitHub Pages, el subdirectorio en **`VITE_BASE_PATH`**. Vite genera `robots.txt`, `sitemap.xml` y reemplaza el token `__SITE_URL__` de `index.html` (JSON-LD, canonical y Open Graph). No hay que editar archivos públicos a mano.
 
 ## Estructura
 
@@ -100,6 +101,7 @@ Antes de publicar, cambiar la contraseña inicial del admin y guardarla en el ge
 | `npm run check:supabase` | Conectividad y lectura pública. |
 | `npm run check:database` | Columnas, slugs, precios y duraciones del catálogo. |
 | `npm run check:security` | RLS con anon: lecturas bloqueadas, escritura de catálogo denegada, insert público de una reserva y limpieza. |
+| `npm run deploy:pages` | Build para GitHub Pages y push a la rama `gh-pages`. |
 
 Los `check:*` requieren `.env.local`. Sin él informan `SKIP` y salen 0; con entorno configurado cualquier fallo sale 1.
 
@@ -111,20 +113,34 @@ Los `check:*` requieren `.env.local`. Sin él informan `SKIP` y salen 0; con ent
 - `netlify.toml` define CSP, `X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options`, `Permissions-Policy` y redirect SPA. La CSP se validó sirviendo `dist/` con los mismos headers y sin errores de consola.
 - Tests manuales de responsive en 360, 768 y 1280 sin desborde horizontal.
 
-## Deploy en Netlify
+## Deploy en GitHub Pages
 
-1. Conectar el repositorio en Netlify. `netlify.toml` ya define `npm run build`, `publish = "dist"`, Node 22, el redirect `/* → /index.html 200` y los headers.
-2. Cargar `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` y `VITE_SITE_URL` en las variables de entorno del sitio.
-3. Desplegar. Probar recargas directas en `/servicios`, `/reservar` y `/admin/login` para confirmar el redirect SPA.
-4. Actualizar el usuario admin y el bucket si el proyecto Supabase es otro.
+El sitio se publica desde la rama `gh-pages` en <https://matt31101.github.io/Barberia/>. No usa GitHub Actions: el deploy es un script local.
 
-El repositorio no incluye credenciales de Netlify, así que el deploy real queda a cargo del cliente o del equipo. El build y el preview local están verificados.
+```bash
+npm run deploy:pages
+```
+
+El script compila con `VITE_BASE_PATH=/Barberia/` y `VITE_SITE_URL=https://matt31101.github.io/Barberia`, copia `dist` a un commit limpio en `gh-pages` y lo empuja con `--force`. Pages está configurado con **Deploy from a branch → `gh-pages` / root**. `vite.config.js` copia `dist/index.html` a `dist/404.html` para que las rutas profundas resuelvan con React Router.
+
+Si se conecta un dominio propio, cambiar `VITE_SITE_URL`, vaciar `VITE_BASE_PATH` y volver a desplegar. El script acepta esas dos variables por entorno.
+
+> GitHub Pages sirve `404.html` con estado 404 en las rutas profundas y no permite headers HTTP personalizados. Para producción con dominio propio, CSP y redirect 200 conviene Netlify.
+
+## Deploy alternativo en Netlify
+
+`netlify.toml` define `npm run build`, `publish = "dist"`, Node 22, el redirect `/* → /index.html 200` y los headers de seguridad. Para usarlo:
+
+1. Conectar el repositorio en Netlify.
+2. Cargar `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` y `VITE_SITE_URL` en las variables del sitio; dejar `VITE_BASE_PATH` vacío.
+3. Desplegar y probar recargas directas en `/servicios`, `/reservar` y `/admin/login`.
+4. El repositorio no incluye credenciales de Netlify, así que ese deploy queda a cargo del cliente o del equipo.
 
 ## Reemplazo de placeholders
 
 1. **Marca y contacto:** `src/lib/siteConfig.js` (nombre, dirección, teléfono, WhatsApp, email, Instagram, horarios, políticas).
 2. **Catálogo de respaldo:** `src/data/fallbackContent.js` y `supabase/seed.sql` (servicios, precios, duraciones, barberos).
-3. **Dominio:** `VITE_SITE_URL` en Netlify y `.env.local`.
+3. **Dominio:** `VITE_SITE_URL` y `VITE_BASE_PATH` al desplegar (script o Netlify) y en `.env.local` para desarrollo.
 4. **Fotos:** reemplazar `public/images/*` por las del local y actualizar la tabla de créditos de `LICENCIA`.
 5. **Textos legales:** `LICENSE`, `LICENCIA` y datos de contacto del footer.
 
@@ -132,7 +148,7 @@ El repositorio no incluye credenciales de Netlify, así que el deploy real queda
 
 - La reserva es una **solicitud**: no hay agenda en tiempo real ni confirmación automática.
 - No hay pagos, señas, emails automáticos, chat ni analítica.
-- No hay CI configurada; los checks se corren a mano.
+- El deploy es manual (`npm run deploy:pages`); no hay CI. Los `check:*` contra Supabase también se corren a mano.
 - Las fotos son de Pexels hasta recibir las del local.
 - El proyecto no incluye dominio, DNS ni certificados.
 

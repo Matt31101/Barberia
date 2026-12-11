@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { assetUrl } from "../lib/assets.js";
 import "./GalleryGrid.css";
 
 export default function GalleryGrid({ items, preview = false }) {
@@ -49,7 +50,7 @@ export default function GalleryGrid({ items, preview = false }) {
               aria-label={`Ampliar imagen: ${item.caption ?? item.alt ?? "trabajo de la barbería"}`}
             >
               <img
-                src={item.src}
+                src={assetUrl(item.src)}
                 alt={item.alt}
                 width={item.width ?? 900}
                 height={item.height ?? 1200}
@@ -82,7 +83,7 @@ export default function GalleryGrid({ items, preview = false }) {
               Cerrar
               <span aria-hidden="true">×</span>
             </button>
-            <img src={active.src} alt={active.alt} />
+            <img src={assetUrl(active.src)} alt={active.alt} />
             {active.caption ? <p className="lightbox__caption">{active.caption}</p> : null}
           </div>
         ) : null}

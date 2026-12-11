@@ -4,14 +4,14 @@ Memoria de trabajo del proyecto. Se actualiza al cerrar cada etapa. No reemplaza
 
 ## Estado actual
 
-- **Etapa:** 8 de 8 cerrada técnicamente (deploy configurado y QA final). El deploy real y el cambio de contraseña quedan a cargo del cliente.
+- **Etapa:** 8 de 8 cerrada (deploy en GitHub Pages activo y QA final). El cambio de contraseña del admin y los placeholders quedan a cargo del cliente.
 - **Build:** `npm run build` OK.
 - **Tests:** `npm test` OK (26 pruebas: formato, validación y catálogo).
 - **Lint:** `npm run lint` OK.
 - **SEO:** metadata por ruta, JSON-LD `HairSalon`, `robots.txt`, `sitemap.xml` y `netlify.toml` con CSP y headers. Lighthouse: accesibilidad 100 y SEO 100 en las seis páginas públicas.
 - **Supabase remoto:** proyecto `mancebo-barberia` (`cyyogzoioghhqpgsbywd`, `sa-east-1`). Migraciones y seed aplicados; `check:supabase`, `check:database` y `check:security` pasan.
 - **Panel admin:** login con `admin@mancebo.com`, CRUD de servicios y barberos, subida de imágenes y gestión de reservas/consultas verificados contra la base real.
-- **Deploy:** `netlify.toml` listo (build, Node 22, redirect SPA, CSP y headers) y preview de producción verificado. Sin deploy real por falta de credenciales y dominio.
+- **Deploy:** GitHub Pages en <https://matt31101.github.io/Barberia/> desde la rama `gh-pages` con `npm run deploy:pages`, base `/Barberia/` y `404.html` para rutas profundas. `netlify.toml` queda como alternativa para dominio propio, CSP y headers.
 
 ## Hechos estables
 
@@ -21,6 +21,7 @@ Memoria de trabajo del proyecto. Se actualiza al cerrar cada etapa. No reemplaza
 - RLS + grants mínimos; admin por `app_metadata.role = 'admin'`, validado en el cliente con `AdminGate`.
 - Imágenes locales de Pexels en `public/images`; fuente Archivo en `public/fonts`.
 - Rutas públicas: `/`, `/servicios`, `/reservar`, `/galeria`, `/equipo`, `/contacto`.
+- En GitHub Pages el sitio vive bajo `/Barberia/`; `VITE_BASE_PATH` maneja assets y `basename` las rutas. En Netlify o dominio propio va vacío.
 - Admin: `/admin/login`, `/admin/reservas`, `/admin/consultas`, `/admin/servicios`, `/admin/barberos`.
 - Las tablas del panel pasan a tarjetas por debajo de 900 px.
 
@@ -45,4 +46,4 @@ Memoria de trabajo del proyecto. Se actualiza al cerrar cada etapa. No reemplaza
 
 ## Próximo paso sugerido
 
-Conectar Netlify, cargar `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` y `VITE_SITE_URL`, desplegar y probar recargas en `/servicios` y `/admin/login`. Antes de publicar, cambiar la contraseña del admin y reemplazar los placeholders de marca y fotos.
+El sitio ya está publicado en GitHub Pages. Para producción con dominio propio, conectar Netlify (o mover Pages al dominio), vaciar `VITE_BASE_PATH`, cargar `VITE_SITE_URL` definitivo y desplegar. Antes de publicar con datos reales, cambiar la contraseña del admin y reemplazar los placeholders de marca y fotos.
