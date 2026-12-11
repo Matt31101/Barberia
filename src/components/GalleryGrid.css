@@ -86,12 +86,12 @@
   padding: 0;
   border: 0;
   background: transparent;
-  color: var(--bone);
+  color: var(--ink);
   overflow: visible;
 }
 
 .lightbox::backdrop {
-  background: rgba(19, 18, 17, 0.93);
+  background: rgba(10, 9, 8, 0.93);
 }
 
 .lightbox__inner {
@@ -107,7 +107,7 @@
   max-height: 78vh;
   margin-inline: auto;
   object-fit: contain;
-  background: var(--ink);
+  background: var(--ink-soft);
 }
 
 .lightbox__close {
@@ -118,7 +118,7 @@
   padding: 0.35rem 0.5rem;
   border: 0;
   background: none;
-  color: var(--bone);
+  color: var(--ink);
   font-size: 0.78rem;
   font-weight: 600;
 }

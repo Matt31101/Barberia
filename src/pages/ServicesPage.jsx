@@ -42,7 +42,7 @@ export default function ServicesPage() {
         <div className="container page-hero__grid">
           <div>
             <p className="kicker">Servicios</p>
-            <h1 className="display">Precios claros, sin sorpresas.</h1>
+            <h1 className="display">Precios claros, <span className="accent">sin sorpresas.</span></h1>
           </div>
           <div className="page-hero__aside">
             <p>

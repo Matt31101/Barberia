@@ -2,8 +2,8 @@
   display: grid;
   grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
   min-height: 100svh;
-  background: var(--ink);
-  color: var(--bone);
+  background: var(--ink-soft);
+  color: var(--ink);
 }
 
 .login--loading {
@@ -23,9 +23,9 @@
   gap: 2rem;
   padding: clamp(2rem, 6vw, 4.5rem);
   background:
-    linear-gradient(180deg, rgba(19, 18, 17, 0.25), rgba(19, 18, 17, 0.7)),
+    linear-gradient(180deg, rgba(10, 9, 8, 0.25), rgba(10, 9, 8, 0.7)),
     url("/images/local.jpg") center / cover no-repeat;
-  color: var(--bone);
+  color: var(--ink);
 }
 
 .login__wordmark {
@@ -59,7 +59,7 @@
   margin: 2rem auto;
   padding: clamp(1.6rem, 4vw, 2.6rem);
   border: 1px solid var(--line-dark);
-  background: var(--ink-soft);
+  background: var(--bone-soft);
 }
 
 .login__title {
@@ -93,7 +93,7 @@
   margin: 0 auto;
   padding: clamp(1.6rem, 4vw, 2.6rem);
   border: 1px solid var(--line-dark);
-  background: var(--ink-soft);
+  background: var(--bone-soft);
 }
 
 .login__panel .btn {
@@ -110,7 +110,7 @@
 .login__form .field__input {
   background: rgba(239, 234, 224, 0.06);
   border-color: rgba(239, 234, 224, 0.28);
-  color: var(--bone);
+  color: var(--ink);
 }
 
 .login__form .field__input:focus {

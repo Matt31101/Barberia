@@ -8,24 +8,29 @@
 }
 
 :root {
-  --bone: #efeae0;
-  --bone-soft: #f7f3ea;
-  --sand: #ddd4c3;
-  --ink: #131211;
-  --ink-soft: #1c1a17;
-  --brick: #a03a2c;
-  --brick-dark: #7f2c21;
-  --forest: #22352b;
-  --forest-deep: #1a2a22;
-  --brass: #c8a46b;
+  /* Paleta oscura: negro cálido, crema y latón
+     (referencias: barberiamontevideo.uy, calefonesyhornos.vercel.app — D-20). */
+  --bone: #13100e;
+  --bone-soft: #1c1815;
+  --sand: #2b2620;
+  --ink: #f2ede2;
+  --ink-soft: #0a0908;
+  --brick: #c9a26a;
+  --brick-dark: #b08a52;
+  --forest: #241d17;
+  --forest-deep: #191411;
+  --brass: #c9a26a;
+
+  --error: #e08a6a;
+  --success: #8fbc9f;
 
   --text: var(--ink);
-  --muted: rgba(19, 18, 17, 0.66);
-  --muted-strong: rgba(19, 18, 17, 0.78);
-  --line: rgba(19, 18, 17, 0.16);
-  --line-strong: rgba(19, 18, 17, 0.32);
-  --line-dark: rgba(239, 234, 224, 0.2);
-  --muted-dark: rgba(239, 234, 224, 0.68);
+  --muted: rgba(242, 237, 226, 0.62);
+  --muted-strong: rgba(242, 237, 226, 0.85);
+  --line: rgba(242, 237, 226, 0.14);
+  --line-strong: rgba(242, 237, 226, 0.34);
+  --line-dark: rgba(242, 237, 226, 0.2);
+  --muted-dark: rgba(242, 237, 226, 0.68);
 
   --font: "Archivo", "Helvetica Neue", Arial, sans-serif;
   --container: 1240px;
@@ -36,7 +41,7 @@
   --radius: 2px;
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
 
-  --shadow-solid: 4px 4px 0 var(--brick);
+  --shadow-solid: 4px 4px 0 rgba(201, 162, 106, 0.45);
   --shadow-solid-dark: 4px 4px 0 rgba(0, 0, 0, 0.35);
 }
 
@@ -154,9 +159,10 @@ a {
   top: 10px;
   left: 10px;
   z-index: 300;
-  padding: 0.7rem 1rem;
-  background: var(--ink);
-  color: var(--bone);
+  padding: 0.7rem 1.1rem;
+  border-radius: 999px;
+  background: var(--brick);
+  color: var(--ink-soft);
   font-size: 0.85rem;
   font-weight: 600;
   text-decoration: none;
@@ -187,43 +193,43 @@ a {
 }
 
 .on-dark {
-  background: var(--ink);
-  color: var(--bone);
-  --text: var(--bone);
+  background: var(--ink-soft);
+  color: var(--ink);
+  --text: var(--ink);
   --muted: var(--muted-dark);
-  --muted-strong: rgba(239, 234, 224, 0.86);
+  --muted-strong: rgba(242, 237, 226, 0.86);
   --line: var(--line-dark);
-  --line-strong: rgba(239, 234, 224, 0.36);
+  --line-strong: rgba(242, 237, 226, 0.36);
 }
 
 .on-forest {
   background: var(--forest);
-  color: var(--bone);
-  --text: var(--bone);
+  color: var(--ink);
+  --text: var(--ink);
   --muted: var(--muted-dark);
-  --muted-strong: rgba(239, 234, 224, 0.86);
+  --muted-strong: rgba(242, 237, 226, 0.86);
   --line: var(--line-dark);
-  --line-strong: rgba(239, 234, 224, 0.36);
+  --line-strong: rgba(242, 237, 226, 0.36);
 }
 
 .on-brick {
   background: var(--brick);
   color: var(--bone-soft);
   --text: var(--bone-soft);
-  --muted: rgba(247, 243, 234, 0.82);
-  --muted-strong: rgba(247, 243, 234, 0.92);
-  --line: rgba(247, 243, 234, 0.32);
-  --line-strong: rgba(247, 243, 234, 0.5);
+  --muted: rgba(26, 22, 18, 0.76);
+  --muted-strong: rgba(26, 22, 18, 0.9);
+  --line: rgba(26, 22, 18, 0.3);
+  --line-strong: rgba(26, 22, 18, 0.5);
 }
 
 .on-bone {
   background: var(--bone-soft);
   color: var(--ink);
   --text: var(--ink);
-  --muted: rgba(19, 18, 17, 0.66);
-  --muted-strong: rgba(19, 18, 17, 0.78);
-  --line: rgba(19, 18, 17, 0.16);
-  --line-strong: rgba(19, 18, 17, 0.32);
+  --muted: rgba(242, 237, 226, 0.62);
+  --muted-strong: rgba(242, 237, 226, 0.85);
+  --line: rgba(242, 237, 226, 0.14);
+  --line-strong: rgba(242, 237, 226, 0.34);
 }
 
 /* Tipografía */
@@ -247,6 +253,17 @@ h4 {
   font-weight: 700;
   line-height: 1.1;
   letter-spacing: -0.02em;
+}
+
+/* Display editorial en mayúsculas (refs: barberiamontevideo.uy,
+   calefonesyhornos.vercel.app). */
+h1,
+h2 {
+  text-transform: uppercase;
+}
+
+.accent {
+  color: var(--brick);
 }
 
 .h1 {
@@ -403,9 +420,9 @@ h4 {
   justify-content: center;
   gap: 0.55rem;
   min-height: 46px;
-  padding: 0.75rem 1.3rem;
-  border: 1.5px solid var(--ink);
-  border-radius: var(--radius);
+  padding: 0.75rem 1.35rem;
+  border: 1.5px solid var(--line-strong);
+  border-radius: 999px;
   background: transparent;
   color: var(--ink);
   font-size: 0.88rem;
@@ -431,20 +448,23 @@ h4 {
 }
 
 .btn--solid {
-  background: var(--ink);
-  color: var(--bone);
+  background: var(--brick);
+  border-color: var(--brick);
+  color: var(--ink-soft);
   box-shadow: var(--shadow-solid);
 }
 
 .btn--solid:hover {
-  box-shadow: 2px 2px 0 var(--brick);
+  background: var(--brick-dark);
+  border-color: var(--brick-dark);
+  box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.45);
   transform: translate(2px, 2px);
 }
 
 .btn--brick {
   background: var(--brick);
   border-color: var(--brick);
-  color: var(--bone-soft);
+  color: var(--ink-soft);
 }
 
 .btn--brick:hover {
@@ -453,24 +473,24 @@ h4 {
 }
 
 .btn--light {
-  background: var(--bone);
-  border-color: var(--bone);
-  color: var(--ink);
+  background: var(--text);
+  border-color: var(--text);
+  color: var(--ink-soft);
 }
 
 .btn--light:hover {
-  background: var(--bone-soft);
-  border-color: var(--bone-soft);
+  background: #faf7ef;
+  border-color: #faf7ef;
 }
 
 .btn--ghost-light {
-  border-color: rgba(239, 234, 224, 0.5);
-  color: var(--bone);
+  border-color: rgba(242, 237, 226, 0.5);
+  color: var(--ink);
 }
 
 .btn--ghost-light:hover {
-  border-color: var(--bone);
-  background: rgba(239, 234, 224, 0.08);
+  border-color: var(--ink);
+  background: rgba(242, 237, 226, 0.08);
 }
 
 .btn--ghost {
@@ -479,7 +499,7 @@ h4 {
 
 .btn--ghost:hover {
   border-color: var(--ink);
-  background: rgba(19, 18, 17, 0.04);
+  background: rgba(242, 237, 226, 0.04);
 }
 
 .btn--small {
@@ -498,6 +518,38 @@ h4 {
   cursor: not-allowed;
   transform: none;
   box-shadow: none;
+}
+
+/* Botones sobre la banda dorada: panel oscuro con texto latón. */
+.on-brick .btn {
+  color: var(--bone-soft);
+  border-color: rgba(26, 22, 18, 0.45);
+}
+
+.on-brick .btn--solid,
+.on-brick .btn--brick,
+.on-brick .btn--light {
+  background: var(--bone-soft);
+  border-color: var(--bone-soft);
+  color: var(--brick);
+  box-shadow: 4px 4px 0 rgba(26, 22, 18, 0.3);
+}
+
+.on-brick .btn--solid:hover,
+.on-brick .btn--brick:hover,
+.on-brick .btn--light:hover {
+  background: var(--ink-soft);
+  border-color: var(--ink-soft);
+  color: var(--brick);
+}
+
+.on-brick .btn--ghost-light {
+  border-color: rgba(26, 22, 18, 0.45);
+}
+
+.on-brick .btn--ghost-light:hover {
+  border-color: var(--bone-soft);
+  background: rgba(26, 22, 18, 0.08);
 }
 
 .link-arrow {
@@ -590,7 +642,7 @@ h4 {
 
 .field__input::placeholder,
 .field__textarea::placeholder {
-  color: rgba(19, 18, 17, 0.38);
+  color: rgba(242, 237, 226, 0.38);
 }
 
 .field__input:focus,
@@ -604,8 +656,8 @@ h4 {
 .field__input[aria-invalid="true"],
 .field__textarea[aria-invalid="true"],
 .field__select[aria-invalid="true"] {
-  border-color: var(--brick);
-  background: #fbf1ee;
+  border-color: var(--error);
+  background: rgba(224, 138, 106, 0.14);
 }
 
 .field__hint {
@@ -621,7 +673,7 @@ h4 {
   font-size: 0.74rem;
   font-weight: 500;
   line-height: 1.4;
-  color: var(--brick);
+  color: var(--error);
 }
 
 .field__error::before {
@@ -644,27 +696,27 @@ h4 {
 .on-forest .field__input,
 .on-forest .field__textarea,
 .on-forest .field__select {
-  background: rgba(19, 18, 17, 0.5);
-  border-color: rgba(239, 234, 224, 0.34);
-  color: var(--bone);
+  background: rgba(10, 9, 8, 0.55);
+  border-color: rgba(242, 237, 226, 0.34);
+  color: var(--ink);
 }
 
 .on-forest .field__input::placeholder,
 .on-forest .field__textarea::placeholder {
-  color: rgba(239, 234, 224, 0.45);
+  color: rgba(242, 237, 226, 0.45);
 }
 
 .on-bone .field__input,
 .on-bone .field__textarea,
 .on-bone .field__select {
-  background: #fffdf7;
+  background: #16120f;
   border-color: var(--line-strong);
   color: var(--ink);
 }
 
 .on-bone .field__input::placeholder,
 .on-bone .field__textarea::placeholder {
-  color: rgba(19, 18, 17, 0.38);
+  color: rgba(242, 237, 226, 0.38);
 }
 
 /* Avisos */
@@ -673,19 +725,19 @@ h4 {
   gap: 0.6rem;
   padding: 0.8rem 0.9rem;
   border-left: 3px solid var(--brick);
-  background: rgba(160, 58, 44, 0.07);
+  background: rgba(201, 162, 106, 0.08);
   font-size: 0.85rem;
   line-height: 1.5;
 }
 
 .notice--dark {
   border-left-color: var(--brass);
-  background: rgba(239, 234, 224, 0.07);
+  background: rgba(242, 237, 226, 0.07);
 }
 
 .notice--success {
-  border-left-color: var(--forest);
-  background: rgba(34, 53, 43, 0.08);
+  border-left-color: var(--success);
+  background: rgba(143, 188, 159, 0.1);
 }
 
 /* Movimiento */

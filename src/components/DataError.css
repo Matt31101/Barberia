@@ -6,8 +6,8 @@
   gap: 1rem 1.5rem;
   padding: 1rem 1.1rem;
   border: 1px solid var(--line-strong);
-  border-left: 3px solid var(--brick);
-  background: rgba(160, 58, 44, 0.05);
+  border-left: 3px solid var(--error);
+  background: rgba(224, 138, 106, 0.08);
 }
 
 .data-error__title {

@@ -114,7 +114,7 @@
   margin-top: 1.6rem;
   padding: 0.85rem 0.95rem;
   border-left: 3px solid var(--brass);
-  background: rgba(19, 18, 17, 0.035);
+  background: rgba(242, 237, 226, 0.035);
   font-size: 0.78rem;
   line-height: 1.6;
   color: var(--muted);
@@ -124,7 +124,7 @@
   padding: clamp(1.4rem, 3.4vw, 2.6rem);
   border: 1px solid var(--line);
   background: var(--bone-soft);
-  box-shadow: 8px 8px 0 rgba(19, 18, 17, 0.06);
+  box-shadow: 8px 8px 0 rgba(0, 0, 0, 0.35);
 }
 
 .contact__card-head {
@@ -162,6 +162,6 @@
 @media (max-width: 620px) {
   .contact__card {
     padding: 1.15rem 1rem 1.3rem;
-    box-shadow: 5px 5px 0 rgba(19, 18, 17, 0.06);
+    box-shadow: 5px 5px 0 rgba(0, 0, 0, 0.35);
   }
 }

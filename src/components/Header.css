@@ -1,5 +1,5 @@
 .topline {
-  background: var(--ink);
+  background: var(--ink-soft);
   color: rgba(239, 234, 224, 0.72);
   font-size: 0.72rem;
   letter-spacing: 0.015em;
@@ -31,7 +31,7 @@
 }
 
 .topline a {
-  color: var(--bone);
+  color: var(--ink);
   text-decoration: none;
   border-bottom: 1px solid transparent;
   padding-bottom: 1px;
@@ -46,7 +46,7 @@
   position: sticky;
   top: 0;
   z-index: 60;
-  background: rgba(239, 234, 224, 0.94);
+  background: rgba(19, 16, 14, 0.86);
   border-bottom: 1px solid var(--line);
   -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
@@ -97,7 +97,7 @@
 }
 
 .brand--light {
-  color: var(--bone);
+  color: var(--ink);
 }
 
 .brand--light .brand__tag {
@@ -116,33 +116,22 @@
 
 .nav__link {
   position: relative;
-  padding: 0.5rem 0;
+  padding: 0.45rem 0.95rem;
+  border-radius: 999px;
   font-size: 0.86rem;
   font-weight: 500;
   text-decoration: none;
   color: var(--ink);
+  transition: background-color 0.18s ease, color 0.18s ease;
 }
 
-.nav__link::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 2px;
-  background: var(--brick);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.2s var(--ease);
-}
-
-.nav__link:hover::after,
-.nav__link.is-active::after {
-  transform: scaleX(1);
+.nav__link:hover {
+  background: rgba(242, 237, 226, 0.08);
 }
 
 .nav__link.is-active {
-  color: var(--brick);
+  background: var(--brick);
+  color: var(--ink-soft);
 }
 
 .nav__cta {
@@ -186,8 +175,8 @@
   display: flex;
   flex-direction: column;
   overflow-y: auto;
-  background: var(--ink);
-  color: var(--bone);
+  background: var(--ink-soft);
+  color: var(--ink);
   animation: fade-in 0.2s ease both;
 }
 
@@ -207,7 +196,7 @@
   padding: 0.4rem;
   border: 0;
   background: none;
-  color: var(--bone);
+  color: var(--ink);
   font-size: 0.78rem;
   font-weight: 600;
 }
@@ -231,7 +220,7 @@
   gap: 1rem;
   padding-block: 0.9rem;
   border-bottom: 1px solid var(--line-dark);
-  color: var(--bone);
+  color: var(--ink);
   font-size: clamp(2rem, 9.5vw, 3.2rem);
   font-weight: 700;
   font-stretch: 112%;
@@ -265,7 +254,7 @@
 
 .mobile-menu__phone {
   margin-top: 0.4rem;
-  color: var(--bone);
+  color: var(--ink);
   font-size: 1.05rem;
   font-weight: 600;
   text-decoration: none;

@@ -79,7 +79,7 @@
 
 .service-row:hover,
 .service-row:focus-within {
-  background: rgba(19, 18, 17, 0.028);
+  background: rgba(242, 237, 226, 0.028);
 }
 
 .service-row__index {
@@ -148,7 +148,7 @@
   font-size: 0.8rem;
   font-weight: 600;
   text-decoration: none;
-  color: #65625c;
+  color: rgba(242, 237, 226, 0.6);
   border-bottom: 1px solid var(--line-strong);
   transition:
     gap 0.18s ease,

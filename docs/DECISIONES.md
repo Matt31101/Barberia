@@ -195,3 +195,13 @@ Formato: `D-XX · fecha · estado`. Las decisiones aceptadas no se borran: si ca
 **Contexto:** el login de Netlify requería un navegador que no estaba disponible en la máquina y el CLI agotaba el tiempo de autorización. El repositorio ya estaba en GitHub y es público, así que Pages permitía publicar sin otra cuenta. Se intentó un workflow de GitHub Actions, pero el push fue rechazado porque el token OAuth almacenado no tiene el scope `workflow`; en vez de pedir otra credencial se optó por la rama `gh-pages`. Después, desde la web de GitHub se creó un workflow `static.yml` que subía el repo sin compilar y rompía el sitio; se deshabilitó por API y quedó inactivo.
 
 **Consecuencias:** la URL pública actual es `https://matt31101.github.io/Barberia/`. El deploy es manual (`npm run deploy:pages`), no automático en cada push. GitHub Pages no permite headers HTTP personalizados y devuelve `404.html` con estado 404 en rutas profundas; para el dominio definitivo conviene Netlify, que ya tiene CSP, headers y redirect 200 en `netlify.toml`. Al pasar a Netlify o a un dominio propio hay que vaciar `VITE_BASE_PATH` y actualizar `VITE_SITE_URL`.
+
+---
+
+## D-20 · 2026-12-11 · Aceptada
+
+**Paleta oscura con acento latón y botones pill.** El sitio pasa de fondo claro dominante a negro cálido (`#13100e`) con texto crema (`#f2ede2`), acento dorado (`#c9a26a`) y panel `#1c1815`. Los h1/h2 van en mayúsculas, la palabra clave del título va en dorado, la navegación usa pills (activa en dorado) y los botones son pills (sólido en latón con texto negro). El rojo ladrillo queda como `--error` y el verde como `--success`; la banda de testimonios es dorada con texto oscuro.
+
+**Contexto:** el cliente pidió usar como modelos `barberiamontevideo.uy` (negro total, acento dorado, display en mayúsculas) y `calefonesyhornos.vercel.app` (negro cálido, pills, bandas) con una "paleta de oscuros". El tema anterior claro/oscuro se resolvía con modificadores `on-*`; se invirtió el `:root` y se reasignaron los tokens para no tocar el layout.
+
+**Consecuencias:** `--bone/--bone-soft/--sand` son ahora fondos oscuros, `--ink` es texto crema, `--brick` y `--brass` son el mismo dorado, y `--forest` es una banda cálida alternativa. Los botones de la banda dorada invierten su esquema (panel oscuro con texto latón). Lighthouse de accesibilidad queda en 100 en las rutas públicas y en `/admin`. Si se vuelve a un tema claro hay que rehacer el mapa de tokens (D-20).

@@ -46,7 +46,7 @@ export default function BookingPage() {
         <div className="container booking__grid">
           <div className="booking__intro">
             <p className="kicker">Turnos</p>
-            <h1 className="display booking__title">Reservá tu silla.</h1>
+            <h1 className="display booking__title">Reservá tu <span className="accent">silla.</span></h1>
             <p className="booking__lede">
               Una solicitud, no una agenda automática. Elegí el horario que te
               sirve y te confirmamos por WhatsApp o teléfono dentro del horario

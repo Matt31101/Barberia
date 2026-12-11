@@ -23,7 +23,7 @@ export default function TeamPage() {
         <div className="container page-hero__grid">
           <div>
             <p className="kicker">Equipo</p>
-            <h1 className="display">Tres sillas, tres formas de cortar.</h1>
+            <h1 className="display">Tres sillas, <span className="accent">tres formas de cortar.</span></h1>
           </div>
           <div className="page-hero__aside">
             <p>

@@ -34,8 +34,8 @@
 }
 
 .admin-feedback.notice--success {
-  border-left-color: var(--forest);
-  background: rgba(34, 53, 43, 0.08);
+  border-left-color: var(--success);
+  background: rgba(143, 188, 159, 0.1);
 }
 
 .admin-form-panel {
@@ -82,7 +82,7 @@
 .admin-form .field__input,
 .admin-form .field__textarea,
 .admin-form .field__select {
-  background: #fffdf7;
+  background: #16120f;
 }
 
 .admin-checks {
@@ -192,26 +192,26 @@
 }
 
 .admin-badge--on {
-  border-color: var(--forest);
-  background: rgba(34, 53, 43, 0.1);
-  color: var(--forest);
+  border-color: var(--success);
+  background: rgba(143, 188, 159, 0.12);
+  color: var(--success);
 }
 
 .admin-badge--brass {
   border-color: var(--brass);
   background: rgba(200, 164, 107, 0.16);
-  color: #7a5a24;
+  color: #d9b878;
 }
 
 .btn--danger {
-  border-color: var(--brick);
-  color: var(--brick);
+  border-color: var(--error);
+  color: var(--error);
 }
 
 .btn--danger:hover {
-  background: var(--brick);
-  border-color: var(--brick);
-  color: var(--bone-soft);
+  background: var(--error);
+  border-color: var(--error);
+  color: var(--ink-soft);
 }
 
 @media (max-width: 720px) {

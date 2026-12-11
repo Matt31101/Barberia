@@ -19,7 +19,7 @@ export default function GalleryPage() {
         <div className="container page-hero__grid">
           <div>
             <p className="kicker">Galería</p>
-            <h1 className="display">Lo que sale de las sillas.</h1>
+            <h1 className="display">Lo que sale <span className="accent">de las sillas.</span></h1>
           </div>
           <div className="page-hero__aside">
             <p>

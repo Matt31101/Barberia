@@ -3,8 +3,8 @@
   place-items: center;
   min-height: 100svh;
   padding: clamp(1.5rem, 5vw, 4rem);
-  background: var(--ink);
-  color: var(--bone);
+  background: var(--ink-soft);
+  color: var(--ink);
 }
 
 .admin-gate--loading .page-placeholder {
@@ -15,7 +15,7 @@
   width: min(100%, 560px);
   padding: clamp(1.6rem, 4vw, 2.8rem);
   border: 1px solid var(--line-dark);
-  background: var(--ink-soft);
+  background: var(--bone-soft);
 }
 
 .admin-gate__title {

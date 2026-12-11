@@ -4,7 +4,7 @@ Memoria de trabajo del proyecto. Se actualiza al cerrar cada etapa. No reemplaza
 
 ## Estado actual
 
-- **Etapa:** 8 de 8 cerrada (deploy en GitHub Pages activo y QA final). El cambio de contraseña del admin y los placeholders quedan a cargo del cliente.
+- **Etapa:** 8 de 8 cerrada (deploy en GitHub Pages activo, QA final y tema oscuro aplicado). El cambio de contraseña del admin y los placeholders quedan a cargo del cliente.
 - **Build:** `npm run build` OK.
 - **Tests:** `npm test` OK (26 pruebas: formato, validación y catálogo).
 - **Lint:** `npm run lint` OK.
@@ -12,7 +12,7 @@ Memoria de trabajo del proyecto. Se actualiza al cerrar cada etapa. No reemplaza
 - **Supabase remoto:** proyecto `mancebo-barberia` (`cyyogzoioghhqpgsbywd`, `sa-east-1`). Migraciones y seed aplicados; `check:supabase`, `check:database` y `check:security` pasan.
 - **Panel admin:** login con `admin@mancebo.com`, CRUD de servicios y barberos, subida de imágenes y gestión de reservas/consultas verificados contra la base real.
 - **Deploy:** GitHub Pages en <https://matt31101.github.io/Barberia/> desde la rama `gh-pages` con `npm run deploy:pages`, base `/Barberia/` y `404.html` para rutas profundas. `netlify.toml` queda como alternativa para dominio propio, CSP y headers.
-- **Workflow `static.yml`:** creado desde la web de GitHub y deshabilitado por API: subía el repo sin compilar y rompía el sitio. Queda inactivo.
+- **Tema:** paleta oscura con acento latón, display en mayúsculas y botones pill (D-20), inspirada en barberiamontevideo.uy y calefonesyhornos.vercel.app.
 
 ## Hechos estables
 

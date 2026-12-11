@@ -8,7 +8,7 @@ Proyecto React + Vite con Supabase como backend. Los datos de marca, dirección,
 
 - React 19 + Vite 6, JavaScript (sin TypeScript).
 - React Router DOM 7 con rutas en español y lazy loading.
-- CSS propio con tokens en `src/styles/global.css`; fuente Archivo local.
+- CSS propio con tokens en `src/styles/global.css`; fuente Archivo local. Tema oscuro con acento latón (D-20).
 - Supabase: Postgres + RLS, Auth y Storage.
 - Deploy actual en GitHub Pages desde la rama `gh-pages`; `netlify.toml` queda listo como alternativa para dominio propio y headers.
 - Tests con `node --test`; lint con oxlint.
@@ -108,8 +108,9 @@ Los `check:*` requieren `.env.local`. Sin él informan `SKIP` y salen 0; con ent
 ## Calidad
 
 - `npm run lint`, `npm test` y `npm run build` pasan.
+- Paleta oscura con acento latón y tipografía display en mayúsculas (ver `docs/DECISIONES.md`, D-20).
 - Metadata por ruta (title, description, canonical, robots y Open Graph), JSON-LD `HairSalon` y `noindex` en `/admin/*`.
-- Lighthouse sobre el build servido con la CSP de producción: accesibilidad 100 y SEO 100 en `/`, `/servicios`, `/reservar`, `/galeria`, `/equipo`, `/contacto` y `/admin/login`.
+- Lighthouse sobre el build servido con la CSP de producción: accesibilidad 100 y SEO 100 en `/`, `/servicios`, `/reservar`, `/galeria`, `/equipo`, `/contacto`, `/admin/login` y `/admin/reservas`.
 - `netlify.toml` define CSP, `X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options`, `Permissions-Policy` y redirect SPA. La CSP se validó sirviendo `dist/` con los mismos headers y sin errores de consola.
 - Tests manuales de responsive en 360, 768 y 1280 sin desborde horizontal.
 

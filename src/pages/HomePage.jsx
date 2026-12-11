@@ -45,7 +45,7 @@ export default function HomePage() {
             <h1 className="display home-hero__title">
               Buen corte,
               <br />
-              buena charla.
+              <span className="accent">buena charla.</span>
             </h1>
             <p className="lead home-hero__lede">
               Tres barberos, tres sillas y el tiempo justo para hacer las cosas

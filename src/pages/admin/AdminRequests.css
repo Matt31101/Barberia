@@ -56,7 +56,7 @@
 }
 
 .request--cerrada {
-  border-left-color: var(--forest);
+  border-left-color: var(--success);
 }
 
 .request__head {
@@ -82,20 +82,20 @@
 
 .request__status--nueva {
   border-color: var(--brick);
-  background: rgba(160, 58, 44, 0.08);
+  background: rgba(201, 162, 106, 0.14);
   color: var(--brick);
 }
 
 .request__status--contactada {
   border-color: var(--brass);
   background: rgba(200, 164, 107, 0.16);
-  color: #7a5a24;
+  color: #d9b878;
 }
 
 .request__status--cerrada {
-  border-color: var(--forest);
-  background: rgba(34, 53, 43, 0.09);
-  color: var(--forest);
+  border-color: var(--success);
+  background: rgba(143, 188, 159, 0.09);
+  color: var(--success);
 }
 
 .request__contact {
@@ -143,7 +143,7 @@
 .request__message {
   margin-top: 0.8rem;
   padding: 0.6rem 0.75rem;
-  background: rgba(19, 18, 17, 0.04);
+  background: rgba(242, 237, 226, 0.04);
 }
 
 .request__message-label {
