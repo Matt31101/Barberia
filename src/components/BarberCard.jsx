@@ -8,7 +8,6 @@ export default function BarberCard({ barber, showBio = true }) {
       <Link
         className="barber-card__media"
         to={`/reservar?barbero=${encodeURIComponent(barber.slug)}`}
-        aria-label={`Reservar un turno con ${barber.name}`}
         tabIndex={-1}
       >
         {barber.photo_url ? (
@@ -24,6 +23,7 @@ export default function BarberCard({ barber, showBio = true }) {
             {initials(barber.name)}
           </span>
         )}
+        <span className="sr-only">Reservar un turno con {barber.name}</span>
       </Link>
 
       <div className="barber-card__body">

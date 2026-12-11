@@ -91,7 +91,7 @@
 }
 
 .booking__hours span:last-child {
-  color: rgba(239, 234, 224, 0.52);
+  color: rgba(239, 234, 224, 0.62);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }

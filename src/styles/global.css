@@ -280,9 +280,16 @@ h4 {
 }
 
 .on-dark .kicker,
-.on-forest .kicker,
-.on-brick .kicker {
+.on-forest .kicker {
   color: var(--brass);
+}
+
+.on-brick .kicker {
+  color: var(--bone-soft);
+}
+
+.on-bone .kicker {
+  color: var(--brick);
 }
 
 .lead {

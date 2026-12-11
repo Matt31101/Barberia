@@ -90,4 +90,70 @@ if (barbersError) fail(`anon debería leer barbers activos: ${barbersError.messa
 else if (barbers.length === 0) fail("barbers activos: la consulta pública devolvió cero filas");
 else ok("barbers activos: lectura pública disponible");
 
+// 5 — anon sí puede crear una solicitud; el admin la lee y la borra.
+// Requiere SUPABASE_ADMIN_EMAIL y SUPABASE_ADMIN_PASSWORD en .env.local.
+const adminEmail = process.env.SUPABASE_ADMIN_EMAIL?.trim();
+const adminPassword = process.env.SUPABASE_ADMIN_PASSWORD;
+
+if (!adminEmail || !adminPassword) {
+  console.log(
+    "SKIP solicitudes: insert público (definí SUPABASE_ADMIN_EMAIL y SUPABASE_ADMIN_PASSWORD para verificarlo).",
+  );
+} else {
+  const uniqueName = `QA check-security ${Date.now()}`;
+  const { error: insertError } = await supabase.from("bookings").insert({
+    customer_name: uniqueName,
+    phone: "+598 99 000 000",
+    email: null,
+    message: null,
+    preferred_at: new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString(),
+  });
+
+  if (insertError) {
+    fail(
+      `solicitudes: anon no pudo insertar una reserva válida (${insertError.code ?? "?"} ${insertError.message})`,
+    );
+  } else {
+    ok("solicitudes: anon puede insertar una reserva válida");
+  }
+
+  const admin = makeClient(config);
+  const { error: authError } = await admin.auth.signInWithPassword({
+    email: adminEmail,
+    password: adminPassword,
+  });
+
+  if (authError) {
+    fail(`limpieza: no se pudo iniciar sesión como admin (${authError.message})`);
+  } else {
+    const { data: created, error: selectError } = await admin
+      .from("bookings")
+      .select("id, status")
+      .eq("customer_name", uniqueName);
+
+    if (selectError) {
+      fail(`limpieza: no se pudo leer la reserva de prueba (${selectError.message})`);
+    } else if (created.length !== 1) {
+      fail(`limpieza: se esperaba una reserva de prueba y hay ${created.length}`);
+    } else {
+      if (created[0].status === "nueva") {
+        ok("solicitudes: la reserva pública queda en estado nueva");
+      } else {
+        fail(`solicitudes: la reserva pública quedó en estado ${created[0].status}`);
+      }
+
+      const { error: deleteError } = await admin
+        .from("bookings")
+        .delete()
+        .eq("id", created[0].id);
+
+      if (deleteError) {
+        fail(`limpieza: borrá a mano la reserva ${created[0].id} (${deleteError.message})`);
+      } else {
+        ok("solicitudes: reserva de prueba eliminada");
+      }
+    }
+  }
+}
+
 console.log(`\n${NAME}: RLS verificada con la anon key.`);

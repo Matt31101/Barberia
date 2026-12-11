@@ -453,10 +453,14 @@ Los scripts del repo automatizan esto:
 ```bash
 npm run check:supabase   # conectividad + lectura pública
 npm run check:database   # columnas y catálogo
-npm run check:security   # anon no lee reservas ni escribe catálogo
+npm run check:security   # RLS: anon no lee reservas, no escribe catálogo e inserta una reserva
 ```
 
 Sin `.env.local`, los scripts informan `SKIP` y salen con código 0. Con entorno configurado, cualquier fallo sale con código 1.
+
+`check:security` prueba además el insert público de una reserva y la borra al terminar. Para eso necesita un admin y lee `SUPABASE_ADMIN_EMAIL` y `SUPABASE_ADMIN_PASSWORD` de `.env.local` (nunca del código). Sin esas dos variables, ese caso se informa como `SKIP` y la reserva no se inserta, así que no quedan filas de prueba.
+
+> El ejemplo `curl` de arriba sí inserta una fila real. Borrala desde el panel o con SQL si lo usás para probar.
 
 ## 7. Problemas frecuentes
 

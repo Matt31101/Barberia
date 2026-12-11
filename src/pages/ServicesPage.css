@@ -148,10 +148,9 @@
   font-size: 0.8rem;
   font-weight: 600;
   text-decoration: none;
+  color: #65625c;
   border-bottom: 1px solid var(--line-strong);
-  opacity: 0.55;
   transition:
-    opacity 0.18s ease,
     gap 0.18s ease,
     color 0.18s ease,
     border-color 0.18s ease;
@@ -160,7 +159,7 @@
 .service-row:hover .service-row__cta,
 .service-row:focus-within .service-row__cta,
 .service-row__cta:focus-visible {
-  opacity: 1;
+  color: var(--brick);
 }
 
 .service-row__cta:hover {
@@ -292,7 +291,6 @@
   .service-row__cta {
     grid-column: 2 / -1;
     justify-self: start;
-    opacity: 1;
   }
 
   .services__note-grid {

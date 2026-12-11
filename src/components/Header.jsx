@@ -53,7 +53,7 @@ export default function Header() {
 
       <header className="site-header">
         <div className="container site-header__inner">
-          <Link className="brand" to="/" aria-label={`${siteConfig.legalName}, ir al inicio`}>
+          <Link className="brand" to="/">
             <span className="brand__mark" aria-hidden="true" />
             <span className="brand__text">
               <span className="brand__name">{siteConfig.name}</span>

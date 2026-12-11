@@ -74,7 +74,7 @@ export default function LoginPage() {
   if (!configured) {
     return (
       <div className="login on-dark">
-        <div className="login__panel">
+        <main className="login__panel">
           <p className="kicker">Panel</p>
           <h1 className="login__title">Falta conectar Supabase.</h1>
           <p className="login__lead">
@@ -89,7 +89,7 @@ export default function LoginPage() {
           <Link className="btn btn--ghost-light btn--small" to="/">
             Volver al sitio
           </Link>
-        </div>
+        </main>
       </div>
     );
   }
@@ -97,7 +97,9 @@ export default function LoginPage() {
   if (loading) {
     return (
       <div className="login on-dark login--loading">
-        <PagePlaceholder label="Verificando la sesión" />
+        <main>
+          <PagePlaceholder label="Verificando la sesión" />
+        </main>
       </div>
     );
   }
@@ -124,7 +126,7 @@ export default function LoginPage() {
         </p>
       </div>
 
-      <div className="login__card">
+      <main className="login__card">
         <p className="kicker">Acceso privado</p>
         <h1 className="login__title">Entrá al panel.</h1>
 
@@ -212,7 +214,7 @@ export default function LoginPage() {
         <p className="login__back">
           <Link to="/">Volver al sitio</Link>
         </p>
-      </div>
+      </main>
     </div>
   );
 }

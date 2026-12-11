@@ -4,10 +4,11 @@ Memoria de trabajo del proyecto. Se actualiza al cerrar cada etapa. No reemplaza
 
 ## Estado actual
 
-- **Etapa:** 6 de 8 completada (panel admin operativo). Faltan SEO/seguridad/pruebas (07) y deploy/pulido (08).
+- **Etapa:** 7 de 8 completada (SEO, headers, pruebas y RLS verificados). Falta deploy/pulido (08).
 - **Build:** `npm run build` OK.
-- **Tests:** `npm test` OK (18 pruebas).
+- **Tests:** `npm test` OK (26 pruebas: formato, validación y catálogo).
 - **Lint:** `npm run lint` OK.
+- **SEO:** metadata por ruta, JSON-LD `HairSalon`, `robots.txt`, `sitemap.xml` y `netlify.toml` con CSP y headers. Lighthouse: accesibilidad 100 y SEO 100 en las seis páginas públicas.
 - **Supabase remoto:** proyecto `mancebo-barberia` (`cyyogzoioghhqpgsbywd`, `sa-east-1`). Migraciones y seed aplicados; `check:supabase`, `check:database` y `check:security` pasan.
 - **Panel admin:** login con `admin@mancebo.com`, CRUD de servicios y barberos, subida de imágenes y gestión de reservas/consultas verificados contra la base real.
 - **Deploy:** configuración de Netlify lista; sin deploy real por falta de credenciales y dominio.
@@ -44,4 +45,4 @@ Memoria de trabajo del proyecto. Se actualiza al cerrar cada etapa. No reemplaza
 
 ## Próximo paso sugerido
 
-Cerrar la etapa 07 (SEO, seguridad y pruebas) y luego la 08 (Netlify, README y QA final), cambiando la contraseña del admin antes de publicar.
+Cerrar la etapa 08 (Netlify, README y QA final), cambiando la contraseña del admin antes de publicar.
