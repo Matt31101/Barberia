@@ -10,6 +10,7 @@ description: Referencias de diseño (barberiamontevideo.uy, Calefones & Hornos) 
 ## Modelos fijos
 
 - [barberiamontevideo.uy](https://barberiamontevideo.uy) — negro total, acento dorado, display en mayúsculas con palabra clave dorada, bandas, tarjetas de reseñas, footer con marca gigante.
+- [Proyecto Inmobiliaria](https://matt31101.github.io/Proyecto-Inmboliairia/) — proyecto propio: tarjeta de ítem con SpotlightCard + chip de precio + badges, marquee de categorías, filtros en pills segmentadas, acento salvia como color funcional.
 - [Calefones & Hornos](https://calefonesyhornos.vercel.app) — negro cálido, pills en nav y botones, banda de datos, secciones alternadas, footer en columnas.
 - [reactbits.dev](https://reactbits.dev) — catálogo de componentes animados; revisarlo antes de construir un efecto a mano.
 

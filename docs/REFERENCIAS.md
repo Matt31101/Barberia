@@ -14,6 +14,18 @@ Qué tomar:
 - Tarjetas de reseñas con borde fino y estrellas doradas; FAQ en acordeón.
 - CTA dorado con texto oscuro; footer con marca gigante en contorno.
 
+### [Proyecto Inmobiliaria](https://matt31101.github.io/Proyecto-Inmboliairia/) — proyecto propio del cliente
+
+Qué tomar (es nuestro, así que los patrones ya son "de casa"):
+
+- Verde negro `#0a0c0b` con crema `#f1eee7` y **acento salvia** (`#a9c7b4`) como color funcional (precio, acento de foco); útil si algún día se quiere un segundo acento.
+- **Tarjeta de ítem con SpotlightCard**: superficie `#121814`, radio 20px, imagen con **chip de precio** y badges ("Nueva", "+ fotos") — patrón directo para tarjetas de servicio/barbero.
+- **Marquee** de categorías bajo el hero (CORTE · BARBA · FADE · NAVAJA · NIÑOS…): banda en movimiento lento que separa hero de contenido.
+- Panel de filtros con **pills segmentadas** (Venta / Alquiler / Todos) arriba del listado — mismo esquema que nuestros filtros de servicios.
+- Secciones alternadas `#0a0c0b` / `#0f1311` y una imagen editorial central grande con radio.
+- Display serif con **una palabra en itálica** en el titular; si se quiere ese contraste, sumar una fuente serif itálica self-hosted y registrarla (hoy solo está Archivo).
+- Nav con marca a la izquierda, links al centro y acción en pill translúcida a la derecha.
+
 ### [Calefones & Hornos](https://calefonesyhornos.vercel.app)
 
 Qué tomar:
