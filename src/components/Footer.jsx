@@ -72,6 +72,9 @@ export default function Footer() {
         <p className="footer__credits">
           Fotografías de Pexels. Datos de demostración.
         </p>
+        <Link className="footer__admin" to="/admin">
+          Panel del local
+        </Link>
         <a href="#contenido">Volver arriba ↑</a>
       </div>
     </footer>

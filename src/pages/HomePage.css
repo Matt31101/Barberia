@@ -159,6 +159,31 @@
   color: var(--muted);
 }
 
+/* Banda marquee (patrón Proyecto Inmobiliaria, D-21) */
+.marquee-band {
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: var(--ink-soft);
+  padding-block: 0.85rem;
+}
+
+.marquee-band__word {
+  display: inline-flex;
+  align-items: center;
+  gap: 3rem;
+  font-size: 0.78rem;
+  font-weight: 650;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.marquee-band__dot {
+  color: var(--brick);
+  font-size: 0.62rem;
+}
+
 /* Servicios */
 .home-services {
   background: var(--bone-soft);

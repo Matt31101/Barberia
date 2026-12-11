@@ -24,7 +24,7 @@ description: Referencias de diseño (barberiamontevideo.uy, Calefones & Hornos) 
 
 ## Instalados hoy (fuente propia, sin dependencias npm)
 
-`ShinyText` (h1 inicio y equipo), `GradientText` (h1 servicios), `SpotlightCard` (tarjetas destacadas del inicio), `DotGrid` (fondo del hero). Detalle de uso y paleta en `docs/REFERENCIAS.md`.
+`ShinyText` (h1 inicio y equipo), `GradientText` (h1 servicios), `SpotlightCard` (tarjetas destacadas del inicio), `DotGrid` (fondo del hero) y `LogoLoop` (marquee bajo el hero). Detalle de uso y paleta en `docs/REFERENCIAS.md`.
 
 ## Flujo al diseñar
 

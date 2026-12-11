@@ -61,6 +61,7 @@ Qué tomar:
 | `GradientText` | Acento del h1 de servicios | Degradado dorado→crema animado |
 | `SpotlightCard` | Las tres tarjetas destacadas del inicio | Glow que sigue el mouse; superficie `--bone-soft`, borde `--line` |
 | `DotGrid` | Fondo del hero del inicio | Puntos interactivos WebGL2; base `#26211c`, activo dorado, `opacity 0.55` |
+| `LogoLoop` | Banda marquee bajo el hero del inicio (patrón Proyecto Inmobiliaria) | Palabras crema separadas por ✦ dorado sobre `--ink-soft`; `intro={false}`, `draggable={false}` |
 
 Ver `docs/DECISIONES.md`, D-21 (cómo se copiaron) y D-20 (tema oscuro).
 

@@ -137,6 +137,14 @@
   color: var(--ink);
 }
 
+.footer__admin {
+  color: rgba(242, 237, 226, 0.44);
+}
+
+.footer__admin:hover {
+  color: var(--brick);
+}
+
 @media (max-width: 980px) {
   .footer__top {
     grid-template-columns: 1fr 1fr;

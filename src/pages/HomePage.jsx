@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import BarberCard from "../components/BarberCard";
 import DotGrid from "../components/reactbits/DotGrid";
+import LogoLoop from "../components/reactbits/LogoLoop";
 import ShinyText from "../components/reactbits/ShinyText";
 import SpotlightCard from "../components/reactbits/SpotlightCard";
 import DataError from "../components/DataError";
@@ -21,6 +22,17 @@ const HERO_FACTS = [
   { label: "El local", value: `${siteConfig.address.street}, ${siteConfig.address.neighborhood}` },
   { label: "Horarios", value: "Lunes a viernes, 10 a 20" },
   { label: "Turnos", value: "Por la web o WhatsApp" },
+];
+
+const MARQUEE = [
+  "Corte",
+  "Barba",
+  "Fade",
+  "Afeitado a navaja",
+  "Combos",
+  "Niños",
+  "Lavado y peinado",
+  "Turnos sin seña",
 ];
 
 export default function HomePage() {
@@ -120,6 +132,30 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      <div className="marquee-band">
+        <LogoLoop
+          ariaLabel="Servicios de la barbería en loop"
+          logos={MARQUEE.map((word) => ({
+            node: (
+              <span className="marquee-band__word">
+                {word}
+                <span className="marquee-band__dot" aria-hidden="true">
+                  ✦
+                </span>
+              </span>
+            ),
+            title: word,
+          }))}
+          speed={90}
+          gap={48}
+          logoHeight={20}
+          pauseOnHover
+          draggable={false}
+          intro={false}
+          className="marquee-band__loop"
+        />
+      </div>
 
       <section className="section home-services" aria-labelledby="home-servicios">
         <div className="container">
