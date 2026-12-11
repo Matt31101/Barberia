@@ -10,6 +10,10 @@
   gap: 0.7rem;
 }
 
+.page-placeholder__inner .scissors-loader {
+  margin-bottom: 1.1rem;
+}
+
 .page-placeholder__line {
   display: block;
   width: 100%;

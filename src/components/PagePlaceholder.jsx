@@ -1,3 +1,4 @@
+import ScissorsLoader from "./ScissorsLoader";
 import "./PagePlaceholder.css";
 
 export default function PagePlaceholder({ label = "Cargando contenido" }) {
@@ -5,6 +6,7 @@ export default function PagePlaceholder({ label = "Cargando contenido" }) {
     <div className="page-placeholder" role="status" aria-live="polite">
       <span className="sr-only">{label}</span>
       <div className="page-placeholder__inner" aria-hidden="true">
+        <ScissorsLoader label={label} />
         <span className="page-placeholder__line page-placeholder__line--short" />
         <span className="page-placeholder__line page-placeholder__line--title" />
         <span className="page-placeholder__line" />

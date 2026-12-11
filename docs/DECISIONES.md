@@ -215,3 +215,13 @@ Formato: `D-XX · fecha · estado`. Las decisiones aceptadas no se borran: si ca
 **Contexto:** el cliente pidió usar componentes estéticos de `reactbits.dev`. La regla del repo exige no inventar código de React Bits; se usó el registry oficial y se verificó que los cuatro componentes no importen librerías externas.
 
 **Consecuencias:** el código es editable como propio; actualizarlo exige re-copiarlo del registry. `DotGrid` es un canvas WebGL: se usa una vez por página, con `opacity` reducida y colores del tema; respeta `prefers-reduced-motion` internamente (queda estático). Si algún componente futuro del catalogo pide `gsap`, `motion`, `three` u `ogl`, registrar la dependencia antes de instalarla.
+
+---
+
+## D-22 · 2026-12-11 · Aceptada
+
+**Loader propio de tijeras.** `ScissorsLoader` (componente y CSS propios, sin dependencias): tijerita dorada que abre y cierra cortando un mechón crema, integrado al `PagePlaceholder` de todas las rutas lazy y del panel. No existe un equivalente en el catálogo React Bits, así que se escribió a mano siguiendo la paleta.
+
+**Contexto:** el cliente pidió una animación de carga con una tijera que corte, en los colores del tema. El catálogo no ofrece ese efecto específico; el archivo queda como fuente propia editable.
+
+**Consecuencias:** animación por CSS (sin JS), 1.7 s por ciclo, `transform-origin` en el pivote; con `prefers-reduced-motion` la regla global la congela en el cuadro de reposo (tijera abierta, mechón entero). Si se cambia la paleta, el loader sigue los tokens (`--brick`, `--ink`, `--bone-soft`) automáticamente.
