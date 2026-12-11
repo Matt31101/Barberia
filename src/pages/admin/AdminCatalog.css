@@ -1,0 +1,238 @@
+.admin-page {
+  max-width: 1120px;
+}
+
+.admin-page__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid var(--ink);
+}
+
+.admin-page__title {
+  margin-top: 0.45rem;
+  font-size: clamp(1.8rem, 3.4vw, 2.5rem);
+  font-stretch: 112%;
+  font-weight: 750;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.admin-page__lead {
+  max-width: 60ch;
+  margin-top: 0.45rem;
+  font-size: 0.82rem;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.admin-feedback {
+  margin-top: 1rem;
+}
+
+.admin-feedback.notice--success {
+  border-left-color: var(--forest);
+  background: rgba(34, 53, 43, 0.08);
+}
+
+.admin-form-panel {
+  margin-top: 1.2rem;
+  padding: clamp(1rem, 2.6vw, 1.8rem);
+  border: 1px solid var(--line-strong);
+  background: var(--bone-soft);
+  scroll-margin-top: 90px;
+}
+
+.admin-form-panel__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.6rem 1rem;
+  margin-bottom: 1.1rem;
+  padding-bottom: 0.7rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.admin-form-panel__title {
+  font-size: clamp(1.15rem, 2.2vw, 1.5rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.admin-form-panel .text-link {
+  background: none;
+  border: 0;
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.admin-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.95rem 1.1rem;
+}
+
+.admin-form__full {
+  grid-column: 1 / -1;
+}
+
+.admin-form .field__input,
+.admin-form .field__textarea,
+.admin-form .field__select {
+  background: #fffdf7;
+}
+
+.admin-checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem 1.6rem;
+  padding-top: 0.3rem;
+}
+
+.admin-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  font-size: 0.84rem;
+  cursor: pointer;
+}
+
+.admin-check input {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  margin-top: 0.1rem;
+  accent-color: var(--brick);
+}
+
+.admin-check span {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.admin-check small {
+  font-size: 0.72rem;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+.admin-form__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 0.4rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--line);
+}
+
+.admin-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  min-width: 0;
+}
+
+.admin-cell--person {
+  flex-direction: row;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.admin-cell__title {
+  font-weight: 650;
+  line-height: 1.3;
+}
+
+.admin-cell__sub {
+  font-size: 0.7rem;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.admin-cell__avatar,
+.admin-cell__initials {
+  width: 34px;
+  height: 34px;
+  flex: none;
+  object-fit: cover;
+  border: 1px solid var(--line);
+}
+
+.admin-cell__initials {
+  display: grid;
+  place-items: center;
+  background: var(--sand);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+}
+
+.admin-badges {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+
+.admin-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.16rem 0.42rem;
+  border: 1px solid var(--line-strong);
+  font-size: 0.62rem;
+  font-weight: 650;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--muted-strong);
+  white-space: nowrap;
+}
+
+.admin-badge--on {
+  border-color: var(--forest);
+  background: rgba(34, 53, 43, 0.1);
+  color: var(--forest);
+}
+
+.admin-badge--brass {
+  border-color: var(--brass);
+  background: rgba(200, 164, 107, 0.16);
+  color: #7a5a24;
+}
+
+.btn--danger {
+  border-color: var(--brick);
+  color: var(--brick);
+}
+
+.btn--danger:hover {
+  background: var(--brick);
+  border-color: var(--brick);
+  color: var(--bone-soft);
+}
+
+@media (max-width: 720px) {
+  .admin-form {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-page__head .btn {
+    width: 100%;
+  }
+
+  .admin-form__actions {
+    position: sticky;
+    bottom: 0;
+    margin-inline: -0.2rem;
+    padding: 0.8rem 0.2rem;
+    background: var(--bone-soft);
+    z-index: 5;
+  }
+
+  .admin-form__actions .btn {
+    flex: 1 1 140px;
+  }
+}

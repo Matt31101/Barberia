@@ -163,3 +163,15 @@ Formato: `D-XX · fecha · estado`. Las decisiones aceptadas no se borran: si ca
 **Contexto:** hacía falta verificar el SQL, la RLS y el storage contra una base real sin tocar el proyecto inmobiliario. El plan gratuito permite un segundo proyecto sin costo; la confirmación de costo la resolvió el servidor de Supabase.
 
 **Consecuencias:** `.env.local` apunta al proyecto nuevo y queda fuera de Git. Existe un usuario `admin@mancebo.com` con rol `admin` en `app_metadata`; su contraseña inicial se entregó fuera del repositorio y debe cambiarse. Los scripts `check:*` corren contra ese proyecto y pasan. El proyecto inmobiliario sigue intacto.
+
+---
+
+## D-17 · 2026-12-11 · Aceptada
+
+**Panel admin con borrado físico, ocultar como acción recomendada y consultas en ruta propia.** Eliminar pide confirmación del navegador y borra la fila; la acción destacada para retirar algo de la web es ocultar (`active = false`). Reservas y consultas viven en `/admin/reservas` y `/admin/consultas` con el mismo componente. Las tablas del panel pasan a tarjetas por debajo de 900 px.
+
+**Contexto:** el local no tiene personal técnico y necesita una operación reversible y clara; compartir el listado de reservas con el de consultas habría mezclado dos flujos con datos distintos. A 768 px la tabla de seis columnas más acciones se recortaba.
+
+**Consecuencias:** borrar es definitivo y poco frecuente; ocultar conserva el historial y el orden. Un solo `AdminRequestsPage` parametrizado por `kind` evita duplicar la gestión de estados. La tabla deja de mostrarse como tabla antes del ancho en que las acciones se cortaban.
+
+**Nota:** el email del admin usa `admin@mancebo.com` porque Supabase Auth rechazó `@mancebo.uy` como dominio de email inválido; es solo la cuenta de acceso al panel, no una dirección pública del local.

@@ -134,3 +134,159 @@ export function validateInquiry(values = {}) {
 export function firstErrorField(errors, order = FIELD_ORDER) {
   return order.find((field) => errors[field]) ?? null;
 }
+
+/* ------------------------------------------------------------------ *
+ * Admin: login y catálogo
+ * ------------------------------------------------------------------ */
+
+export const SLUG_PATTERN = /^[a-z0-9]+(-[a-z0-9]+)*$/;
+
+export const SERVICE_CATEGORY_OPTIONS = [
+  { value: "corte", label: "Corte" },
+  { value: "barba", label: "Barba" },
+  { value: "combo", label: "Corte y barba" },
+  { value: "nino", label: "Niños" },
+];
+
+const SERVICE_CATEGORY_VALUES = SERVICE_CATEGORY_OPTIONS.map((item) => item.value);
+
+export const SERVICE_FIELD_ORDER = [
+  "name",
+  "slug",
+  "category",
+  "price_uyu",
+  "duration_min",
+  "sort_order",
+  "description",
+  "image_url",
+];
+
+export const BARBER_FIELD_ORDER = [
+  "name",
+  "slug",
+  "specialty",
+  "sort_order",
+  "bio",
+  "photo_url",
+];
+
+function checkShortName(value, errors) {
+  const name = trim(value);
+  if (name.length < 2) {
+    errors.name = "Escribí un nombre de al menos 2 letras.";
+  } else if (name.length > 80) {
+    errors.name = "El nombre no puede superar los 80 caracteres.";
+  }
+}
+
+function checkSlug(value, errors) {
+  const slug = trim(value);
+  if (!slug) {
+    errors.slug = "El slug es obligatorio.";
+  } else if (slug.length > 80) {
+    errors.slug = "El slug no puede superar los 80 caracteres.";
+  } else if (!SLUG_PATTERN.test(slug)) {
+    errors.slug = "Usá minúsculas, números y guiones (por ejemplo: corte-barba).";
+  }
+}
+
+function checkIntegerField(value, errors, field, { min, max, label }) {
+  const raw = trim(String(value ?? ""));
+  if (!raw) {
+    errors[field] = `Indicá ${label}.`;
+    return;
+  }
+  const number = Number(raw);
+  if (!Number.isInteger(number) || number < min || number > max) {
+    errors[field] = `${label} debe estar entre ${min} y ${max}.`;
+  }
+}
+
+function checkOptionalUrl(value, errors, field, label) {
+  const url = trim(value);
+  if (!url) return;
+  const isRelative = url.startsWith("/");
+  const isAbsolute = /^https?:\/\//i.test(url);
+  if (!isRelative && !isAbsolute) {
+    errors[field] = `${label} tiene que empezar con / o con http(s)://.`;
+  }
+}
+
+export function validateService(values = {}) {
+  const errors = {};
+
+  checkShortName(values.name, errors);
+  checkSlug(values.slug, errors);
+
+  if (!SERVICE_CATEGORY_VALUES.includes(values.category)) {
+    errors.category = "Elegí una categoría.";
+  }
+
+  checkIntegerField(values.price_uyu, errors, "price_uyu", {
+    min: 0,
+    max: 100000,
+    label: "el precio en pesos",
+  });
+
+  checkIntegerField(values.duration_min, errors, "duration_min", {
+    min: 15,
+    max: 240,
+    label: "la duración",
+  });
+
+  checkIntegerField(values.sort_order || "0", errors, "sort_order", {
+    min: 0,
+    max: 9999,
+    label: "el orden",
+  });
+
+  if (trim(values.description).length > 500) {
+    errors.description = "La descripción no puede superar los 500 caracteres.";
+  }
+
+  checkOptionalUrl(values.image_url, errors, "image_url", "La imagen");
+
+  return { valid: Object.keys(errors).length === 0, errors };
+}
+
+export function validateBarber(values = {}) {
+  const errors = {};
+
+  checkShortName(values.name, errors);
+  checkSlug(values.slug, errors);
+
+  if (trim(values.specialty).length > 120) {
+    errors.specialty = "La especialidad no puede superar los 120 caracteres.";
+  }
+
+  if (trim(values.bio).length > 600) {
+    errors.bio = "La biografía no puede superar los 600 caracteres.";
+  }
+
+  checkIntegerField(values.sort_order || "0", errors, "sort_order", {
+    min: 0,
+    max: 9999,
+    label: "el orden",
+  });
+
+  checkOptionalUrl(values.photo_url, errors, "photo_url", "La foto");
+
+  return { valid: Object.keys(errors).length === 0, errors };
+}
+
+export function validateLogin(values = {}) {
+  const errors = {};
+  const email = trim(values.email);
+
+  if (!email) {
+    errors.email = "Escribí tu email.";
+  } else if (!EMAIL_PATTERN.test(email)) {
+    errors.email = "Ese email no parece válido.";
+  }
+
+  if (!values.password) {
+    errors.password = "Escribí tu contraseña.";
+  }
+
+  return { valid: Object.keys(errors).length === 0, errors };
+}

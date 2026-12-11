@@ -1,0 +1,25 @@
+.admin-empty {
+  margin-block-start: 1.2rem;
+  padding: clamp(1.6rem, 4vw, 3rem);
+  border: 1px dashed var(--line-strong);
+  background: var(--bone-soft);
+  text-align: center;
+}
+
+.admin-empty > .btn {
+  margin-block-start: 1rem;
+}
+
+.admin-empty__title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.admin-empty__text {
+  max-width: 44ch;
+  margin: 0.4rem auto 0;
+  font-size: 0.84rem;
+  line-height: 1.55;
+  color: var(--muted);
+}

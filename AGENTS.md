@@ -65,6 +65,7 @@ Los tres `check:*` requieren `.env.local`. Sin él informan `SKIP` y salen 0.
 
 ## Estado conocido
 
-- Backend no aplicado en ningún proyecto remoto (D-14). El SQL está listo para un proyecto nuevo.
+- Backend aplicado en el proyecto Supabase `mancebo-barberia` (`cyyogzoioghhqpgsbywd`); `.env.local` lo apunta y los `check:*` pasan (D-16, reemplaza a D-14).
+- Panel admin operativo en `/admin` con login, CRUD de servicios y barberos, imágenes y gestión de reservas/consultas.
 - Datos de marca y contacto son placeholders (D-10).
 - Las fotos son de Pexels (D-09) hasta recibir las del local.

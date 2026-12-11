@@ -388,8 +388,8 @@ on conflict (id) do update set role = 'admin';
 4. Verificar:
 
 ```sql
-select id, email from auth.users where email = 'admin@mancebo.uy';
-select raw_app_meta_data from auth.users where email = 'admin@mancebo.uy';
+select id, email from auth.users where email = 'admin@mancebo.com';
+select raw_app_meta_data from auth.users where email = 'admin@mancebo.com';
 select * from public.profiles;
 ```
 
