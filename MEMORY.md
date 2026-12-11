@@ -12,6 +12,7 @@ Memoria de trabajo del proyecto. Se actualiza al cerrar cada etapa. No reemplaza
 - **Supabase remoto:** proyecto `mancebo-barberia` (`cyyogzoioghhqpgsbywd`, `sa-east-1`). Migraciones y seed aplicados; `check:supabase`, `check:database` y `check:security` pasan.
 - **Panel admin:** login con `admin@mancebo.com`, CRUD de servicios y barberos, subida de imágenes y gestión de reservas/consultas verificados contra la base real.
 - **Deploy:** GitHub Pages en <https://matt31101.github.io/Barberia/> desde la rama `gh-pages` con `npm run deploy:pages`, base `/Barberia/` y `404.html` para rutas profundas. `netlify.toml` queda como alternativa para dominio propio, CSP y headers.
+- **Workflow `static.yml`:** creado desde la web de GitHub y deshabilitado por API: subía el repo sin compilar y rompía el sitio. Queda inactivo.
 
 ## Hechos estables
 
@@ -43,6 +44,7 @@ Memoria de trabajo del proyecto. Se actualiza al cerrar cada etapa. No reemplaza
 - Las rutas con lazy loading requieren el redirect SPA de Netlify para recargas directas.
 - `npm run check:*` sin `.env.local` es SKIP, no PASS: no confundir.
 - Los archivos de texto deben guardarse en UTF-8 sin BOM; PowerShell 5 agrega BOM con `Set-Content -Encoding utf8`.
+- Push de archivos `.github/workflows/*` exige el scope `workflow`; el token OAuth de Git Credential Manager no lo tiene, por eso el deploy es por rama y no por Actions.
 
 ## Próximo paso sugerido
 
