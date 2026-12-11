@@ -31,7 +31,7 @@ Memoria de trabajo del proyecto. Se actualiza al cerrar cada etapa. No reemplaza
 ## Pendientes de negocio
 
 1. Reemplazar nombre, dirección, teléfono, email, Instagram y dominio (D-10).
-2. Reemplazar fotos de Pexels por fotos reales del local y del equipo (D-09).
+2. Reemplazar el resto de fotos de Pexels por fotos reales del local y del equipo (D-09); los tres trabajos de "Trabajos recientes" ya son fotos del cliente.
 3. Confirmar precios y duraciones reales; ajustar seed y fallback.
 4. Configurar Netlify, variables de entorno y dominio.
 5. Guardar la contraseña del admin en el gestor de claves del local (la inicial fue reemplazada por el cliente el 2026-12-11; nunca se commitea).

@@ -129,20 +129,28 @@ export const fallbackBarbers = [
 
 export const fallbackGallery = [
   {
-    id: "gal-corte-ventana",
-    src: assetUrl("/images/corte-1.jpg"),
-    alt: "Barbero cortando el pelo de un cliente junto a la ventana del local.",
-    caption: "Corte a tijera, luz de tarde.",
-    width: 1100,
-    height: 1650,
+    id: "gal-trabajo-degradado",
+    src: assetUrl("/images/trabajo-degradado.jpg"),
+    alt: "Degradado en V con la melena superior marcada y contorno limpio, visto de perfil.",
+    caption: "Degradado en V, terminación limpia.",
+    width: 404,
+    height: 495,
   },
   {
-    id: "gal-herramientas",
-    src: assetUrl("/images/corte-2.jpg"),
-    alt: "Tijeras, navajas y peines ordenados sobre una mesa de madera.",
-    caption: "Las herramientas, afiladas los lunes.",
-    width: 900,
-    height: 600,
+    id: "gal-trabajo-rulos",
+    src: assetUrl("/images/trabajo-rulos.jpg"),
+    alt: "Corte con degradado medio y rulos marcados arriba, visto de perfil.",
+    caption: "Degradado medio, rulos a mano.",
+    width: 365,
+    height: 547,
+  },
+  {
+    id: "gal-trabajo-texturizado",
+    src: assetUrl("/images/trabajo-texturizado.jpg"),
+    alt: "Corte texturizado con volumen arriba y laterales bajos, frente al espejo del local.",
+    caption: "Texturizado con volumen, frente al espejo.",
+    width: 415,
+    height: 739,
   },
   {
     id: "gal-local",
@@ -159,22 +167,6 @@ export const fallbackGallery = [
     caption: "El local antes de abrir.",
     width: 1600,
     height: 1067,
-  },
-  {
-    id: "gal-barbero",
-    src: assetUrl("/images/barber-1.jpg"),
-    alt: "Retrato de un barbero sonriendo con delantal de trabajo.",
-    caption: "Rodrigo, entre turno y turno.",
-    width: 900,
-    height: 1347,
-  },
-  {
-    id: "gal-barbera",
-    src: assetUrl("/images/barber-2.jpg"),
-    alt: "Retrato de una barbera con tijeras en la mano.",
-    caption: "Camila, tijera en mano.",
-    width: 900,
-    height: 1350,
   },
 ];
 

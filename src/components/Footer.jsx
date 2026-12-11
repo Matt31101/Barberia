@@ -70,7 +70,7 @@ export default function Footer() {
           © {year} {siteConfig.legalName}. Hecho en Pocitos.
         </p>
         <p className="footer__credits">
-          Fotografías de Pexels. Datos de demostración.
+          Fotografías de Pexels y del local. Datos de demostración.
         </p>
         <Link className="footer__admin" to="/admin">
           Panel del local
