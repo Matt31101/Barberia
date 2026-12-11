@@ -28,6 +28,7 @@ Los tres `check:*` requieren `.env.local`. Sin él informan `SKIP` y salen 0.
 - `src/pages/` — una página por ruta; compone, no consulta Supabase.
 - `src/components/` — presentacional y reutilizable; `admin/` para el panel.
 - `src/lib/*Api.js` — única puerta a Supabase.
+- `src/components/reactbits/` — componentes de React Bits copiados como fuente propia (ver `docs/REFERENCIAS.md`).
 - `src/lib/validation.js` — reglas de validación del cliente.
 - `src/data/fallbackContent.js` — catálogo de respaldo (modo demo).
 - `src/styles/global.css` + CSS por componente/página.
@@ -58,10 +59,11 @@ Los tres `check:*` requieren `.env.local`. Sin él informan `SKIP` y salen 0.
 ## Flujo de trabajo
 
 1. Leer `docs/constitution.md`, la spec de la etapa y `docs/DECISIONES.md`.
-2. Implementar tareas de 20–30 minutos, marcarlas en `tasks.md`.
-3. Verificar con comandos reales antes de decir que está listo.
-4. Actualizar documentación en el mismo commit.
-5. Si falta un dato de negocio, usar placeholder en `src/lib/siteConfig.js` y registrarlo en `docs/DECISIONES.md`.
+2. **Si la tarea toca diseño, estética o crea una página: leer `docs/REFERENCIAS.md` primero** (modelos barberiamontevideo.uy, Calefones & Hornos y catálogo React Bits, con su skill `barberia-referencias`).
+3. Implementar tareas de 20–30 minutos, marcarlas en `tasks.md`.
+4. Verificar con comandos reales antes de decir que está listo.
+5. Actualizar documentación en el mismo commit.
+6. Si falta un dato de negocio, usar placeholder en `src/lib/siteConfig.js` y registrarlo en `docs/DECISIONES.md`.
 
 ## Estado conocido
 

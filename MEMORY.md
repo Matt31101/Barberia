@@ -22,6 +22,7 @@ Memoria de trabajo del proyecto. Se actualiza al cerrar cada etapa. No reemplaza
 - Reservas y consultas son solicitudes con estados `nueva`, `contactada`, `cerrada`.
 - RLS + grants mínimos; admin por `app_metadata.role = 'admin'`, validado en el cliente con `AdminGate`.
 - Imágenes locales de Pexels en `public/images`; fuente Archivo en `public/fonts`.
+- **Referencias de diseño:** `docs/REFERENCIAS.md` (modelos + React Bits) y skill `barberia-referencias`; repasar siempre primero en tareas visuales.
 - Rutas públicas: `/`, `/servicios`, `/reservar`, `/galeria`, `/equipo`, `/contacto`.
 - En GitHub Pages el sitio vive bajo `/Barberia/`; `VITE_BASE_PATH` maneja assets y `basename` las rutas. En Netlify o dominio propio va vacío.
 - Admin: `/admin/login`, `/admin/reservas`, `/admin/consultas`, `/admin/servicios`, `/admin/barberos`.

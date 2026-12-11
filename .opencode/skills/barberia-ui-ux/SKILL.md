@@ -5,6 +5,8 @@ description: Jerarquía, formularios, accesibilidad y microcopy de MANCEBO Barbe
 
 # UI/UX — MANCEBO Barbería
 
+> **Paso 0:** leer `docs/REFERENCIAS.md` (modelos, paleta oscura y catálogo React Bits) y el skill `barberia-referencias` antes de diseñar o retocar una pantalla.
+
 ## Jerarquía
 
 - Cada pantalla responde una pregunta principal y tiene **un** CTA primario. En la home es "Reservar turno"; en servicios, elegir servicio; en contacto, escribir.

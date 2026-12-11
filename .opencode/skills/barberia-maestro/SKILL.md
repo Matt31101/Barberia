@@ -17,7 +17,8 @@ Barbería premium en Pocitos, Montevideo, Uruguay. Fundada en 2014. Marca: MANCE
 - Supabase: Auth, Postgres, Storage y RLS.
 - Tests con `node --test` sobre `tests/*.test.js`.
 - Lint con oxlint (`npm run lint`).
-- Deploy en Netlify.
+- Deploy en GitHub Pages (`npm run deploy:pages`); Netlify como alternativa (D-19).
+- **Diseño:** referencias fijas en `docs/REFERENCIAS.md` (barberiamontevideo.uy, Calefones & Hornos, reactbits.dev) y componentes de React Bits en `src/components/reactbits/`; leerlas antes de cualquier tarea visual.
 
 ## Mapa de carpetas
 
