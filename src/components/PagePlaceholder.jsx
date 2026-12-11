@@ -1,21 +1,15 @@
 import ScissorsLoader from "./ScissorsLoader";
 import "./PagePlaceholder.css";
 
+/**
+ * Pantalla de carga: tijerita animada centrada en el medio de la página.
+ */
 export default function PagePlaceholder({ label = "Cargando contenido" }) {
   return (
     <div className="page-placeholder" role="status" aria-live="polite">
-      <span className="sr-only">{label}</span>
-      <div className="page-placeholder__inner" aria-hidden="true">
+      <div className="page-placeholder__inner">
         <ScissorsLoader label={label} />
-        <span className="page-placeholder__line page-placeholder__line--short" />
-        <span className="page-placeholder__line page-placeholder__line--title" />
-        <span className="page-placeholder__line" />
-        <span className="page-placeholder__line page-placeholder__line--medium" />
-        <div className="page-placeholder__grid">
-          <span />
-          <span />
-          <span />
-        </div>
+        <p className="page-placeholder__label">{label}</p>
       </div>
     </div>
   );
