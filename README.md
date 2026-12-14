@@ -1,8 +1,22 @@
 # MANCEBO Barbería
 
+![Portada de MANCEBO](docs/screenshots/home.jpg)
+
 Web pública y panel de administración para una barbería en Pocitos, Montevideo. La web muestra servicios, equipo, galería y contacto, y permite pedir un turno como **solicitud** (no es una agenda en tiempo real). El panel privado deja mantener el catálogo, subir fotos y gestionar reservas y consultas.
 
+**Demo online:** https://matt31101.github.io/Barberia/
+
+> **Modo demo:** la demo pública corre sin Supabase. Muestra el catálogo de referencia, la solicitud de turno se resuelve por WhatsApp y el panel queda deshabilitado hasta configurar las variables. La demo nunca simula una reserva confirmada ni guarda datos personales.
+
 Proyecto React + Vite con Supabase como backend. Los datos de marca, dirección, teléfono y precios son placeholders hasta que el local entregue los definitivos (ver `docs/DECISIONES.md`, D-10).
+
+## Qué mirar
+
+- **Home editorial:** hero a pantalla completa, servicios, equipo, galería y CTA de reserva.
+- **Servicios y equipo:** precios en pesos uruguayos, duración y perfiles de barbero.
+- **Reservar:** formulario con validación de nombre, teléfono, servicio, barbero y fecha. En demo muestra el resumen y ofrece confirmar por WhatsApp.
+- **Panel:** `/admin/login`, reservas, consultas, servicios y barberos (requiere Supabase y rol `admin`).
+- **Calidad:** Lighthouse 100/100/100 en las rutas públicas; responsive, foco visible y `prefers-reduced-motion`.
 
 ## Stack
 

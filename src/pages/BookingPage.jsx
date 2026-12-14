@@ -1,6 +1,5 @@
 import { Link, useSearchParams } from "react-router-dom";
 import BookingForm from "../components/BookingForm";
-import DataError from "../components/DataError";
 import PagePlaceholder from "../components/PagePlaceholder";
 import { useCatalog } from "../lib/useCatalog";
 import { siteConfig, whatsappLink } from "../lib/siteConfig";
@@ -23,7 +22,7 @@ const STEPS = [
 ];
 
 export default function BookingPage() {
-  const { services, barbers, status, error, reload } = useCatalog();
+  const { services, barbers, status } = useCatalog();
   const [searchParams] = useSearchParams();
 
   useDocumentTitle({
@@ -101,15 +100,6 @@ export default function BookingPage() {
               <PagePlaceholder label="Cargando el formulario" />
             ) : services.length ? (
               <>
-                {error ? (
-                  <div className="booking__error">
-                    <DataError
-                      title="No pudimos cargar el catálogo en línea"
-                      message="El formulario usa el catálogo de referencia. Podés intentar de nuevo."
-                      onRetry={reload}
-                    />
-                  </div>
-                ) : null}
                 <BookingForm
                   services={services}
                   barbers={barbers}

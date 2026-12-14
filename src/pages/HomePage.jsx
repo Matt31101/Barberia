@@ -4,7 +4,6 @@ import DotGrid from "../components/reactbits/DotGrid";
 import LogoLoop from "../components/reactbits/LogoLoop";
 import ShinyText from "../components/reactbits/ShinyText";
 import SpotlightCard from "../components/reactbits/SpotlightCard";
-import DataError from "../components/DataError";
 import GalleryGrid from "../components/GalleryGrid";
 import SectionHeading from "../components/SectionHeading";
 import ServiceCard from "../components/ServiceCard";
@@ -36,7 +35,7 @@ const MARQUEE = [
 ];
 
 export default function HomePage() {
-  const { services, barbers, status, error, source, reload } = useCatalog();
+  const { services, barbers, status, source } = useCatalog();
   const [mainQuote, ...otherQuotes] = fallbackTestimonials;
 
   useDocumentTitle({
@@ -194,17 +193,7 @@ export default function HomePage() {
             </div>
           )}
 
-          {error ? (
-            <div className="home-services__error">
-              <DataError
-                title="No pudimos conectar con el catálogo en línea"
-                message="Estás viendo el contenido de referencia. Podés intentar de nuevo."
-                onRetry={reload}
-              />
-            </div>
-          ) : null}
-
-          {source === "fallback" && !error ? (
+          {source === "fallback" ? (
             <p className="home-services__demo">
               Contenido de demostración. El catálogo real se administra desde el panel.
             </p>

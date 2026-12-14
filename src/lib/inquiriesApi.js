@@ -17,17 +17,28 @@ function toPayload(values) {
  *
  * @returns {Promise<{ ok: boolean, demo: boolean, error: string | null }>}
  */
+const OFFLINE_ERROR = /fetch|network|failed|enotfound|timeout|load failed/i;
+
 export async function createInquiry(values) {
   if (!supabase) {
     return { ok: false, demo: true, error: null };
   }
 
-  const { error } = await supabase.from("inquiries").insert(toPayload(values));
+  try {
+    const { error } = await supabase.from("inquiries").insert(toPayload(values));
 
-  if (error) {
-    if (import.meta.env?.DEV) console.warn("[inquiriesApi] insert:", error.message);
-    return { ok: false, demo: false, error: error.message };
+    if (error) {
+      if (import.meta.env?.DEV) console.warn("[inquiriesApi] insert:", error.message);
+      // Si el backend no responde, la demo sigue funcionando por WhatsApp.
+      if (OFFLINE_ERROR.test(error.message || "")) {
+        return { ok: false, demo: true, error: null };
+      }
+      return { ok: false, demo: false, error: error.message };
+    }
+
+    return { ok: true, demo: false, error: null };
+  } catch (error) {
+    if (import.meta.env?.DEV) console.warn("[inquiriesApi] insert:", error);
+    return { ok: false, demo: true, error: null };
   }
-
-  return { ok: true, demo: false, error: null };
 }

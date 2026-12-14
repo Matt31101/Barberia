@@ -1,7 +1,6 @@
 import { Link } from "react-router-dom";
 import BarberCard from "../components/BarberCard";
 import ShinyText from "../components/reactbits/ShinyText";
-import DataError from "../components/DataError";
 import PagePlaceholder from "../components/PagePlaceholder";
 import { useCatalog } from "../lib/useCatalog";
 import { whatsappLink } from "../lib/siteConfig";
@@ -9,7 +8,7 @@ import { useDocumentTitle } from "../lib/useDocumentTitle";
 import "./TeamPage.css";
 
 export default function TeamPage() {
-  const { barbers, status, error, source, reload } = useCatalog();
+  const { barbers, status, source } = useCatalog();
 
   useDocumentTitle({
     title: "El equipo",
@@ -65,14 +64,6 @@ export default function TeamPage() {
             <PagePlaceholder label="Cargando equipo" />
           ) : (
             <>
-              {error ? (
-                <DataError
-                  title="No pudimos cargar los perfiles en línea"
-                  message="Estás viendo el equipo de referencia. Podés intentar de nuevo."
-                  onRetry={reload}
-                />
-              ) : null}
-
               {barbers.length ? (
                 <ul className="team__grid">
                   {barbers.map((barber) => (
@@ -106,7 +97,7 @@ export default function TeamPage() {
                 primer turno libre. Siempre avisamos quién te va a atender.
               </p>
 
-              {source === "fallback" && !error ? (
+              {source === "fallback" ? (
                 <p className="team__demo">
                   Perfiles de demostración. El equipo real se administra desde el
                   panel.

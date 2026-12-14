@@ -1,6 +1,5 @@
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-import DataError from "../components/DataError";
 import GradientText from "../components/reactbits/GradientText";
 import PagePlaceholder from "../components/PagePlaceholder";
 import { CATEGORY_LABELS } from "../data/fallbackContent";
@@ -19,7 +18,7 @@ const FILTERS = [
 ];
 
 export default function ServicesPage() {
-  const { services, status, error, source, reload } = useCatalog();
+  const { services, status, source } = useCatalog();
   const [filter, setFilter] = useState("todos");
 
   useDocumentTitle({
@@ -96,14 +95,6 @@ export default function ServicesPage() {
             <PagePlaceholder label="Cargando servicios" />
           ) : (
             <>
-              {error ? (
-                <DataError
-                  title="No pudimos cargar el catálogo en línea"
-                  message="Mostramos los servicios de referencia. Podés intentar de nuevo."
-                  onRetry={reload}
-                />
-              ) : null}
-
               {filtered.length ? (
                 <ol className="services__list">
                   {filtered.map((service, index) => (
@@ -170,7 +161,7 @@ export default function ServicesPage() {
                 </div>
               )}
 
-              {source === "fallback" && !error ? (
+              {source === "fallback" ? (
                 <p className="services__demo">
                   Contenido de demostración. El catálogo definitivo se administra
                   desde el panel.

@@ -76,15 +76,15 @@ export default function LoginPage() {
       <div className="login on-dark">
         <main className="login__panel">
           <p className="kicker">Panel</p>
-          <h1 className="login__title">Falta conectar Supabase.</h1>
+          <h1 className="login__title">Panel en modo demo.</h1>
           <p className="login__lead">
-            El panel no funciona en modo demostración. Copiá{" "}
-            <code>.env.example</code> a <code>.env.local</code>, completá la URL y
-            la anon key del proyecto, y reiniciá el servidor.
+            La web pública, los servicios y el flujo de reserva por WhatsApp
+            funcionan sin backend. La gestión de reservas, consultas y catálogo se
+            habilita al conectar Supabase.
           </p>
           <p className="login__lead">
-            Las migraciones, la creación del usuario admin y la verificación están
-            en <code>docs/SUPABASE.md</code>.
+            Las migraciones, el usuario admin y la verificación están en{" "}
+            <code>docs/SUPABASE.md</code>.
           </p>
           <Link className="btn btn--ghost-light btn--small" to="/">
             Volver al sitio
