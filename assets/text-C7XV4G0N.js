@@ -1,0 +1,1 @@
+function n(t=""){const i=String(t).trim().split(/\s+/).filter(Boolean).slice(0,2);return i.length?i.map(r=>r.charAt(0).toUpperCase()).join(""):"?"}function s(t=""){return String(t).trim().split(/\s+/)[0]||""}function e(t=""){return String(t).normalize("NFD").replace(/[\u0300-\u036f]/g,"")}export{s as f,n as i,e as s};
